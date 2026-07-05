@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Food Order System - Microservices Demo</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Fira+Code:wght@400..600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome -->
+    <link
+      rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"
+    />
+    <style>
+      :root {
+        --bg-color: #0b0f19;
+        --card-bg: #111827;
+        --border-color: rgba(255, 255, 255, 0.08);
+        --primary-color: #f97316; /* Orange for food theme */
+        --primary-hover: #ea580c;
+        --text-color: #e5e7eb;
+        --text-muted: #9ca3af;
+
+        --placed-color: #3b82f6;
+        --paid-color: #10b981;
+        --ready-color: #f59e0b;
+        --delivered-color: #14b8a6;
+        --cancelled-color: #ef4444;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-family: "Inter", sans-serif;
+        padding: 24px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      header {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo-icon {
+        color: var(--primary-color);
+        font-size: 1.8rem;
+      }
+
+      .logo-section h1 {
+        font-size: 1.25rem;
+        font-weight: 800;
+      }
+
+      .logo-section h1 span {
+        color: var(--primary-color);
+      }
+
+      .system-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        background-color: #22c55e;
+        border-radius: 50%;
+        box-shadow: 0 0 8px #22c55e;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      .github-btn {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-color);
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--border-color);
+        transition: background-color 0.2s;
+      }
+
+      .github-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* Main Grid */
+      .main-grid {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 24px;
+      }
+
+      @media (max-width: 900px) {
+        .main-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .card-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #fff;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 12px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .form-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .form-input {
+        background-color: rgba(0, 0, 0, 0.2);
+        border: 1px solid var(--border-color);
+        padding: 10px 14px;
+        border-radius: 8px;
+        color: #fff;
+        font-family: inherit;
+        font-size: 0.9rem;
+        transition: border-color 0.2s;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+      }
+
+      .btn-submit {
+        background-color: var(--primary-color);
+        color: #fff;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      .btn-submit:hover {
+        background-color: var(--primary-hover);
+      }
+
+      /* Dashboard list */
+      .dashboard-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+
+      .dashboard-title-container h2 {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #fff;
+      }
+
+      .dashboard-subtitle {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .refresh-indicator {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .indicator-spin {
+        width: 8px;
+        height: 8px;
+        border: 2px solid var(--primary-color);
+        border-top-color: transparent;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .table-wrapper {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        min-height: 280px;
+      }
+
+      .orders-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.9rem;
+      }
+
+      .orders-table th {
+        background-color: rgba(255, 255, 255, 0.02);
+        padding: 14px 16px;
+        font-weight: 600;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .orders-table td {
+        padding: 14px 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        color: #fff;
+      }
+
+      .order-id {
+        font-family: "Fira Code", monospace;
+        color: var(--primary-color);
+        font-weight: 600;
+      }
+
+      .badge {
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        display: inline-block;
+      }
+
+      .badge-placed {
+        background-color: rgba(59, 130, 246, 0.15);
+        color: var(--placed-color);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+      }
+
+      .badge-paid {
+        background-color: rgba(16, 185, 129, 0.15);
+        color: var(--paid-color);
+        border: 1px solid rgba(16, 185, 129, 0.2);
+      }
+
+      .badge-ready {
+        background-color: rgba(245, 158, 11, 0.15);
+        color: var(--ready-color);
+        border: 1px solid rgba(245, 158, 11, 0.2);
+      }
+
+      .badge-delivered {
+        background-color: rgba(20, 184, 166, 0.15);
+        color: var(--delivered-color);
+        border: 1px solid rgba(20, 184, 166, 0.2);
+      }
+
+      .badge-cancelled {
+        background-color: rgba(239, 68, 68, 0.15);
+        color: var(--cancelled-color);
+        border: 1px solid rgba(239, 68, 68, 0.2);
+      }
+
+      .empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 48px;
+        color: var(--text-muted);
+        text-align: center;
+        gap: 12px;
+      }
+
+      .empty-icon {
+        font-size: 2.5rem;
+        opacity: 0.5;
+      }
+
+      /* Microservices Logs Panel */
+      .logs-card {
+        margin-top: 12px;
+      }
+
+      .logs-console {
+        background: #030712;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 16px;
+        font-family: "Fira Code", monospace;
+        font-size: 0.75rem;
+        line-height: 1.6;
+        height: 160px;
+        overflow-y: auto;
+        color: #10b981; /* terminal green */
+      }
+
+      .log-entry {
+        margin-bottom: 4px;
+      }
+
+      .log-time {
+        color: var(--primary-color);
+      }
+
+      .log-service {
+        color: #60a5fa;
+        font-weight: bold;
+      }
+
+      .alert-box {
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        margin-bottom: 12px;
+        display: none;
+      }
+
+      .alert-success {
+        color: #22c55e;
+        background-color: rgba(34, 197, 94, 0.1);
+        border: 1px solid rgba(34, 197, 94, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo-section">
+          <span class="logo-icon">🍔</span>
+          <h1>OnlineFood <span>Orchestrator</span></h1>
+        </div>
+        <div class="logo-section" style="gap: 16px">
+          <div class="system-status">
+            <span class="status-dot"></span>
+            <span>Microservices Active</span>
+          </div>
+          <a
+            href="https://github.com/MANOJ7263/OnlineFood"
+            target="_blank"
+            class="github-btn"
+          >
+            <i class="fab fa-github"></i> Repository
+          </a>
+        </div>
+      </header>
+
+      <div class="main-grid">
+        <!-- Left: Form -->
+        <div class="card">
+          <h2 class="card-title">Place New Order</h2>
+          <div class="alert-box alert-success" id="successAlert"></div>
+
+          <form id="orderForm">
+            <div class="form-group">
+              <label class="form-label" for="customerName">Customer Name</label>
+              <input
+                id="customerName"
+                type="text"
+                class="form-input"
+                placeholder="e.g. Alice Smith"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="itemName">Food Item</label>
+              <input
+                id="itemName"
+                type="text"
+                class="form-input"
+                placeholder="e.g. Double Cheese Pizza"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="amount">Amount ($)</label>
+              <input
+                id="amount"
+                type="number"
+                step="0.01"
+                min="0.10"
+                class="form-input"
+                placeholder="0.00"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn-submit" style="width: 100%">
+              Submit Order
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Status Dashboard -->
+        <div class="dashboard-panel">
+          <div class="dashboard-header">
+            <div class="dashboard-title-container">
+              <h2>Live Status Dashboard</h2>
+              <span class="dashboard-subtitle"
+                >Orchestrated distributed flow (Camunda Workflow Engine)</span
+              >
+            </div>
+            <div class="refresh-indicator">
+              <span class="indicator-spin"></span>
+              <span>Polling simulated</span>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <div class="empty-state" id="emptyState">
+              <span class="empty-icon">📝</span>
+              <p>
+                No orders placed yet. Place an order to start the Camunda
+                workflow.
+              </p>
+            </div>
+            <table class="orders-table" id="ordersTable" style="display: none">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Customer</th>
+                  <th>Item</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Placed At</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Microservices logs -->
+      <div class="card logs-card">
+        <h2 class="card-title">Distributed Microservice Engine Event Logs</h2>
+        <div class="logs-console" id="logConsole">
+          <div class="log-entry">
+            <span class="log-time">[14:51:21]</span>
+            <span class="log-service">[Camunda Engine]</span> Loaded Process
+            Diagram 'food-order-processing.bpmn' successfully.
+          </div>
+          <div class="log-entry">
+            <span class="log-time">[14:51:22]</span>
+            <span class="log-service">[ActiveMQ JMS]</span> Embedded Broker
+            active; listening on tcp://localhost:61616.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("orderForm");
+      const emptyState = document.getElementById("emptyState");
+      const table = document.getElementById("ordersTable");
+      const tableBody = document.getElementById("ordersTableBody");
+      const logConsole = document.getElementById("logConsole");
+      const successAlert = document.getElementById("successAlert");
+
+      let orders = [];
+      let orderCounter = 1001;
+
+      function addLog(service, message, type = "normal") {
+        const time = new Date().toTimeString().split(" ")[0];
+        const entry = document.createElement("div");
+        entry.className = "log-entry";
+        entry.innerHTML = `<span class="log-time">[${time}]</span> <span class="log-service">[${service}]</span> ${message}`;
+        logConsole.appendChild(entry);
+        logConsole.scrollTop = logConsole.scrollHeight;
+      }
+
+      function updateTable() {
+        if (orders.length === 0) {
+          emptyState.style.display = "flex";
+          table.style.display = "none";
+        } else {
+          emptyState.style.display = "none";
+          table.style.display = "table";
+
+          tableBody.innerHTML = "";
+          orders.forEach((order) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td class="order-id">#${order.id}</td>
+              <td>${order.customer}</td>
+              <td>${order.item}</td>
+              <td>$${order.amount.toFixed(2)}</td>
+              <td><span class="badge badge-${order.status.toLowerCase()}">${order.status}</span></td>
+              <td style="color: var(--text-muted); font-size: 0.85rem;">${order.time}</td>
+            `;
+            tableBody.appendChild(tr);
+          });
+        }
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const customer = document.getElementById("customerName").value;
+        const item = document.getElementById("itemName").value;
+        const amount = parseFloat(document.getElementById("amount").value);
+        const id = orderCounter++;
+        const time = new Date().toLocaleTimeString();
+
+        const newOrder = {
+          id,
+          customer,
+          item,
+          amount,
+          status: "PLACED",
+          time,
+        };
+
+        orders.unshift(newOrder); // Add to beginning of array
+        updateTable();
+
+        // Reset form
+        document.getElementById("customerName").value = "";
+        document.getElementById("itemName").value = "";
+        document.getElementById("amount").value = "";
+
+        // Success message
+        successAlert.textContent = `Order #${id} placed successfully!`;
+        successAlert.style.display = "block";
+        setTimeout(() => {
+          successAlert.style.display = "none";
+        }, 3000);
+
+        // Simulate Microservice state machine workflow using setTimeout
+        addLog(
+          "Order Service",
+          `Received order request #${id}. Publishing order placed event to ActiveMQ JMS...`,
+        );
+
+        // 1. JMS triggers Camunda Engine
+        setTimeout(() => {
+          addLog(
+            "ActiveMQ JMS",
+            `Order event #${id} consumed. Starting Camunda process instance...`,
+          );
+          addLog(
+            "Camunda Engine",
+            `Started process instance for Order #${id}. Instantiating Payment Process...`,
+          );
+        }, 1200);
+
+        // 2. Payment processing
+        setTimeout(() => {
+          const order = orders.find((o) => o.id === id);
+          if (order) {
+            order.status = "PAID";
+            updateTable();
+            addLog(
+              "Payment Service",
+              `External task token retrieved on topic 'payment-processing'.`,
+            );
+            addLog(
+              "Payment Service",
+              `Charged $${amount.toFixed(2)} for Order #${id}. Database entry logged in 'payment_db'.`,
+            );
+          }
+        }, 3200);
+
+        // 3. Kitchen preparation
+        setTimeout(() => {
+          const order = orders.find((o) => o.id === id);
+          if (order) {
+            order.status = "READY";
+            updateTable();
+            addLog(
+              "Kitchen Service",
+              `External task token retrieved on topic 'kitchen-preparation'.`,
+            );
+            addLog(
+              "Kitchen Service",
+              `Cooking complete for '${item}' (Order #${id}). Stock decremented in 'kitchen_db'.`,
+            );
+          }
+        }, 5500);
+
+        // 4. Delivery dispatch
+        setTimeout(() => {
+          const order = orders.find((o) => o.id === id);
+          if (order) {
+            order.status = "DELIVERED";
+            updateTable();
+            addLog(
+              "Delivery Service",
+              `External task token retrieved on topic 'delivery-dispatch'.`,
+            );
+            addLog(
+              "Delivery Service",
+              `Driver assigned. Order #${id} delivered successfully. Logged to 'delivery_db'.`,
+            );
+            addLog(
+              "Camunda Engine",
+              `Completed process instance for Order #${id}. Status set to DELIVERED.`,
+              "success",
+            );
+          }
+        }, 8000);
+      });
+    </script>
+  </body>
+</html>
