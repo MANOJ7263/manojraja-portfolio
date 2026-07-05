@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Desktop Student Management System - Java Swing Simulation</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&family=Fira+Code:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome -->
+    <link
+      rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"
+    />
+    <style>
+      :root {
+        --screen-bg: #1e1e24;
+        --swing-bg: #f0f0f0;
+        --swing-text: #000000;
+        --swing-border: #999999;
+        --swing-header-bg: #2d2d30;
+        --swing-control-bg: #e1e1e1;
+        --swing-control-hover: #d0d0d0;
+        --swing-accent: #2563eb;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--screen-bg);
+        font-family: "Segoe UI", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        color: #fff;
+      }
+
+      .desktop-container {
+        width: 100%;
+        max-width: 960px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      /* Desktop Meta Header */
+      .meta-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 12px 20px;
+      }
+
+      .meta-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      .meta-logo i {
+        color: #f97316;
+      }
+
+      .github-link {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        text-decoration: none;
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: background 0.2s;
+      }
+
+      .github-link:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Swing Window Wrapper (JFrame) */
+      .swing-jframe {
+        background-color: var(--swing-bg);
+        color: var(--swing-text);
+        border: 1px solid var(--swing-border);
+        border-radius: 6px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* JFrame Title Bar */
+      .jframe-title-bar {
+        background-color: var(--swing-header-bg);
+        color: #fff;
+        padding: 8px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        user-select: none;
+      }
+
+      .title-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .title-left i {
+        color: #f97316;
+      }
+
+      .window-controls {
+        display: flex;
+        gap: 6px;
+      }
+
+      .win-btn {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+      }
+
+      .win-close {
+        background-color: #ff5f56;
+      }
+
+      .win-minimize {
+        background-color: #ffbd2e;
+      }
+
+      .win-maximize {
+        background-color: #27c93f;
+      }
+
+      /* Swing JFrame Content */
+      .jframe-content {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      /* JPanel (Search / Header Bar) */
+      .swing-jpanel-header {
+        background-color: #e1e1e1;
+        border: 1px solid #ccc;
+        padding: 10px 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 4px;
+      }
+
+      .header-title {
+        font-weight: 800;
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+      }
+
+      .search-container {
+        display: flex;
+        gap: 8px;
+      }
+
+      .swing-textfield {
+        background-color: #fff;
+        border: 1px solid #aaa;
+        padding: 4px 8px;
+        font-family: inherit;
+        font-size: 0.85rem;
+        outline: none;
+        border-radius: 2px;
+      }
+
+      .swing-textfield:focus {
+        border-color: var(--swing-accent);
+      }
+
+      .swing-jbutton {
+        background-color: var(--swing-control-bg);
+        border: 1px solid #ababab;
+        color: #000;
+        padding: 4px 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        outline: none;
+        border-radius: 2px;
+        transition: background 0.15s;
+      }
+
+      .swing-jbutton:hover {
+        background-color: var(--swing-control-hover);
+      }
+
+      .swing-jbutton:active {
+        background-color: #b0b0b0;
+      }
+
+      /* Main layout split */
+      .swing-main-split {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 16px;
+      }
+
+      @media (max-width: 768px) {
+        .swing-main-split {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* JPanel Form */
+      .swing-form-panel {
+        background-color: #e6e6e6;
+        border: 1px solid #ccc;
+        padding: 16px;
+        border-radius: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .form-row label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: capitalize;
+      }
+
+      .button-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .btn-swing-primary {
+        background-color: #4b6b94;
+        color: #fff;
+        border: 1px solid #365072;
+      }
+
+      .btn-swing-primary:hover {
+        background-color: #3e597c;
+      }
+
+      /* Swing JTable ScrollPane */
+      .swing-jscrollpane {
+        background-color: #fff;
+        border: 1px solid #bbb;
+        height: 280px;
+        overflow-y: auto;
+        border-radius: 2px;
+      }
+
+      .swing-jtable {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.8rem;
+      }
+
+      .swing-jtable th {
+        background-color: #e1e1e1;
+        padding: 8px 10px;
+        font-weight: 700;
+        border-bottom: 2px solid #bbb;
+        border-right: 1px solid #ccc;
+        position: sticky;
+        top: 0;
+      }
+
+      .swing-jtable td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #eee;
+        border-right: 1px solid #eee;
+        cursor: pointer;
+      }
+
+      .swing-jtable tr:hover {
+        background-color: #f2f7ff;
+      }
+
+      .swing-jtable tr.selected-row {
+        background-color: #bbf7d0 !important; /* light green for selected Swing item */
+      }
+
+      /* Log console panel simulating backend query results */
+      .sql-log-panel {
+        background-color: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .sql-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .sql-title i {
+        color: var(--swing-accent);
+      }
+
+      .sql-console {
+        background-color: #030712;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        padding: 12px;
+        font-family: "Fira Code", monospace;
+        font-size: 0.75rem;
+        height: 120px;
+        overflow-y: auto;
+        color: #38bdf8; /* light blue sql logs */
+        line-height: 1.5;
+      }
+
+      .sql-entry {
+        margin-bottom: 6px;
+      }
+
+      .sql-time {
+        color: #6b7280;
+      }
+
+      .sql-query {
+        color: #34d399;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="desktop-container">
+      <!-- Meta Header -->
+      <div class="meta-header">
+        <div class="meta-logo">
+          <i class="fab fa-java fa-lg"></i>
+          <span>Desktop Student Management System</span>
+        </div>
+        <a
+          href="https://github.com/MANOJ7263/desktopStudentmanagmentSystem_1"
+          target="_blank"
+          class="github-link"
+        >
+          <i class="fab fa-github"></i> Repository
+        </a>
+      </div>
+
+      <!-- Swing Window (JFrame) -->
+      <div class="swing-jframe">
+        <!-- Title Bar -->
+        <div class="jframe-title-bar">
+          <div class="title-left">
+            <i class="fab fa-java"></i>
+            <span>Student Management System (v1.0.0)</span>
+          </div>
+          <div class="window-controls">
+            <button class="win-btn win-minimize"></button>
+            <button class="win-btn win-maximize"></button>
+            <button class="win-btn win-close"></button>
+          </div>
+        </div>
+
+        <!-- Frame Content -->
+        <div class="jframe-content">
+          <!-- JPanel Header (Search / Title) -->
+          <div class="swing-jpanel-header">
+            <div class="header-title">ADMIN CONTROL PANEL</div>
+            <div class="search-container">
+              <input
+                id="searchTxt"
+                type="text"
+                class="swing-textfield"
+                placeholder="Search by Name..."
+              />
+              <button id="searchBtn" class="swing-jbutton">SEARCH</button>
+              <button
+                id="clearSearchBtn"
+                class="swing-jbutton"
+                style="display: none"
+              >
+                CLEAR
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Panel split -->
+          <div class="swing-main-split">
+            <!-- JPanel Form -->
+            <form class="swing-form-panel" id="studentForm">
+              <div class="form-row">
+                <label for="studentName">name</label>
+                <input
+                  id="studentName"
+                  type="text"
+                  class="swing-textfield"
+                  required
+                />
+              </div>
+              <div class="form-row">
+                <label for="studentAge">age</label>
+                <input
+                  id="studentAge"
+                  type="number"
+                  class="swing-textfield"
+                  min="5"
+                  max="100"
+                  required
+                />
+              </div>
+              <div class="form-row">
+                <label for="studentMobile">mobile</label>
+                <input
+                  id="studentMobile"
+                  type="tel"
+                  class="swing-textfield"
+                  required
+                />
+              </div>
+              <div class="form-row">
+                <label for="studentEmail">email</label>
+                <input
+                  id="studentEmail"
+                  type="email"
+                  class="swing-textfield"
+                  required
+                />
+              </div>
+              <div class="form-row">
+                <label for="studentPass">password</label>
+                <input
+                  id="studentPass"
+                  type="password"
+                  class="swing-textfield"
+                  required
+                />
+              </div>
+
+              <!-- Buttons -->
+              <div class="button-group">
+                <button
+                  type="submit"
+                  id="addBtn"
+                  class="swing-jbutton btn-swing-primary"
+                >
+                  ADD
+                </button>
+                <button type="button" id="updateBtn" class="swing-jbutton">
+                  UPDATE
+                </button>
+                <button type="button" id="deleteBtn" class="swing-jbutton">
+                  DELETE
+                </button>
+              </div>
+            </form>
+
+            <!-- JTable ScrollPane -->
+            <div class="swing-jscrollpane">
+              <table class="swing-jtable">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Mobile</th>
+                    <th>Email</th>
+                  </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                  <!-- JS inserts rows here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SQL Logs Panel -->
+      <div class="sql-log-panel">
+        <div class="sql-title">
+          <i class="fas fa-database"></i>
+          <span>Live JDBC / MySQL Console log entries</span>
+        </div>
+        <div class="sql-console" id="sqlConsole">
+          <div class="sql-entry">
+            <span class="sql-time">[15:20:01]</span>
+            Connection established to MySQL database 'student_db' successfully.
+          </div>
+          <div class="sql-entry">
+            <span class="sql-time">[15:20:02]</span>
+            <span class="sql-query">SELECT * FROM student_registration;</span>
+            -> 3 rows fetched.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let students = [
+        {
+          id: 101,
+          name: "Alice Johnson",
+          age: 21,
+          mobile: "9876543210",
+          email: "alice@gmail.com",
+          pass: "alice123",
+        },
+        {
+          id: 102,
+          name: "Bob Miller",
+          age: 22,
+          mobile: "8765432109",
+          email: "bob.miller@gmail.com",
+          pass: "bobpass",
+        },
+        {
+          id: 103,
+          name: "Charlie Brown",
+          age: 20,
+          mobile: "7654321098",
+          email: "charlie@gmail.com",
+          pass: "charlie20",
+        },
+      ];
+
+      let selectedId = null;
+      let studentCounter = 104;
+
+      const tableBody = document.getElementById("studentTableBody");
+      const form = document.getElementById("studentForm");
+      const sqlConsole = document.getElementById("sqlConsole");
+
+      const nameInput = document.getElementById("studentName");
+      const ageInput = document.getElementById("studentAge");
+      const mobileInput = document.getElementById("studentMobile");
+      const emailInput = document.getElementById("studentEmail");
+      const passInput = document.getElementById("studentPass");
+
+      const addBtn = document.getElementById("addBtn");
+      const updateBtn = document.getElementById("updateBtn");
+      const deleteBtn = document.getElementById("deleteBtn");
+
+      const searchTxt = document.getElementById("searchTxt");
+      const searchBtn = document.getElementById("searchBtn");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+      function addSqlLog(query) {
+        const time = new Date().toTimeString().split(" ")[0];
+        const entry = document.createElement("div");
+        entry.className = "sql-entry";
+        entry.innerHTML = `<span class="sql-time">[${time}]</span> <span class="sql-query">${query}</span>`;
+        sqlConsole.appendChild(entry);
+        sqlConsole.scrollTop = sqlConsole.scrollHeight;
+      }
+
+      function renderTable(filterQuery = "") {
+        tableBody.innerHTML = "";
+        const filtered = students.filter((s) =>
+          s.name.toLowerCase().includes(filterQuery.toLowerCase()),
+        );
+
+        filtered.forEach((s) => {
+          const tr = document.createElement("tr");
+          if (s.id === selectedId) {
+            tr.className = "selected-row";
+          }
+          tr.innerHTML = `
+            <td>${s.id}</td>
+            <td>${s.name}</td>
+            <td>${s.age}</td>
+            <td>${s.mobile}</td>
+            <td>${s.email}</td>
+          `;
+          tr.addEventListener("click", () => selectRow(s));
+          tableBody.appendChild(tr);
+        });
+      }
+
+      function selectRow(student) {
+        if (selectedId === student.id) {
+          // Deselect
+          selectedId = null;
+          form.reset();
+        } else {
+          selectedId = student.id;
+          nameInput.value = student.name;
+          ageInput.value = student.age;
+          mobileInput.value = student.mobile;
+          emailInput.value = student.email;
+          passInput.value = student.pass;
+        }
+        renderTable(searchTxt.value);
+      }
+
+      // Add student
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = nameInput.value.trim();
+        const age = parseInt(ageInput.value);
+        const mobile = mobileInput.value.trim();
+        const email = emailInput.value.trim();
+        const pass = passInput.value;
+
+        if (selectedId !== null) {
+          alert("Deselect the row first to ADD a new student record.");
+          return;
+        }
+
+        const newStudent = {
+          id: studentCounter++,
+          name,
+          age,
+          mobile,
+          email,
+          pass,
+        };
+
+        students.push(newStudent);
+        form.reset();
+        renderTable();
+
+        addSqlLog(
+          `INSERT INTO student_registration (name, age, mobile, email, password) VALUES ('${name}', ${age}, '${mobile}', '${email}', '${pass}');`,
+        );
+      });
+
+      // Update student
+      updateBtn.addEventListener("click", () => {
+        if (selectedId === null) {
+          alert("Please select a student row from the table to UPDATE.");
+          return;
+        }
+
+        const name = nameInput.value.trim();
+        const age = parseInt(ageInput.value);
+        const mobile = mobileInput.value.trim();
+        const email = emailInput.value.trim();
+        const pass = passInput.value;
+
+        if (!name || !age || !mobile || !email || !pass) {
+          alert("All fields are required for update.");
+          return;
+        }
+
+        const index = students.findIndex((s) => s.id === selectedId);
+        if (index !== -1) {
+          students[index] = { id: selectedId, name, age, mobile, email, pass };
+          selectedId = null;
+          form.reset();
+          renderTable();
+
+          addSqlLog(
+            `UPDATE student_registration SET name='${name}', age=${age}, mobile='${mobile}', email='${email}', password='${pass}' WHERE id=${students[index].id};`,
+          );
+        }
+      });
+
+      // Delete student
+      deleteBtn.addEventListener("click", () => {
+        if (selectedId === null) {
+          alert("Please select a student row from the table to DELETE.");
+          return;
+        }
+
+        const confirmDelete = confirm(
+          "Are you sure you want to delete this student registration?",
+        );
+        if (confirmDelete) {
+          const index = students.findIndex((s) => s.id === selectedId);
+          if (index !== -1) {
+            const deletedId = selectedId;
+            students.splice(index, 1);
+            selectedId = null;
+            form.reset();
+            renderTable();
+
+            addSqlLog(
+              `DELETE FROM student_registration WHERE id=${deletedId};`,
+            );
+          }
+        }
+      });
+
+      // Search student
+      searchBtn.addEventListener("click", () => {
+        const query = searchTxt.value.trim();
+        renderTable(query);
+        if (query) {
+          clearSearchBtn.style.display = "inline-block";
+          addSqlLog(
+            `SELECT * FROM student_registration WHERE name LIKE '%${query}%';`,
+          );
+        } else {
+          clearSearchBtn.style.display = "none";
+        }
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchTxt.value = "";
+        clearSearchBtn.style.display = "none";
+        renderTable();
+        addSqlLog("SELECT * FROM student_registration;");
+      });
+
+      // Initial render
+      renderTable();
+    </script>
+  </body>
+</html>
