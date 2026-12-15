@@ -2,1915 +2,1300 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Manoj Raja - Portfolio</title>
+    <title>Manoj R — Java Full-Stack Developer Portfolio</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <meta content="" name="keywords" />
-    <meta content="" name="description" />
+    <meta
+      name="description"
+      content="Portfolio of Manoj R — Java Full-Stack Developer skilled in Core Java, Spring Boot, JDBC, SQL, MySQL, React.js, and Three.js."
+    />
 
-    <!-- Google Web Fonts -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Edu+TAS+Beginner:wght@400..700&family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Icon Font Stylesheet -->
+    <!-- Icons -->
     <link
       rel="stylesheet"
       href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"
     />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
-      rel="stylesheet"
-    />
 
-    <!-- Libraries Stylesheet -->
+    <!-- Libraries -->
     <link rel="stylesheet" href="lib/animate/animate.min.css" />
-    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet" />
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
-
-    <!-- Customized Bootstrap Stylesheet -->
     <link href="css/bootstrap.min.css" rel="stylesheet" />
-
-    <!-- Template Stylesheet -->
     <link href="css/style.css" rel="stylesheet" />
   </head>
 
   <body>
-    <!-- Spinner Start -->
+    <!-- Ambient Midnight Background Layers -->
+    <div class="bg-ambient"></div>
+    <div class="bg-grid-overlay"></div>
+
+    <!-- Spinner -->
     <div
       id="spinner"
-      class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"
+      class="show position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"
     >
       <div
-        class="spinner-border text-primary"
-        style="width: 3rem; height: 3rem"
+        class="spinner-border"
+        style="width: 3rem; height: 3rem; color: #38bdf8"
         role="status"
       >
-        <span class="sr-only">Loading...</span>
+        <span class="visually-hidden">Loading...</span>
       </div>
     </div>
-    <!-- Spinner End -->
 
-    <!-- Navbar Start -->
-    <div class="container-fluid nav-section border-0">
-      <nav class="navbar navbar-light">
-        <div class="navbar-nav flex-column">
-          <a href="#pigraHome" class="nav-item nav-link active"
-            ><span class="fa fa-home"></span> Home</a
-          >
-          <a href="#pigraAbout" class="nav-item nav-link"
-            ><span class="far fa-address-card"></span> About</a
-          >
-          <a href="#pigraSkills" class="nav-item nav-link"
-            ><span class="fas fa-laptop-code"></span> Skills</a
-          >
-          <a href="#pigraExperience" class="nav-item nav-link"
-            ><span class="fas fa-briefcase"></span> Experience</a
-          >
-          <a href="#pigraProjects" class="nav-item nav-link"
-            ><span class="fas fa-code-branch"></span> Projects</a
-          >
-          <a href="#pigraEducation" class="nav-item nav-link"
-            ><span class="fas fa-graduation-cap"></span> Education</a
-          >
-          <a href="#pigraContact" class="nav-item nav-link"
-            ><span class="fas fa-address-book"></span> Contact</a
-          >
-        </div>
-      </nav>
-    </div>
-    <!-- Navbar End -->
-
-    <!-- Header Start -->
-    <div class="container-fluid" id="pigraHome">
+    <!-- Floating Sticky Glass Pill Navbar -->
+    <div class="floating-nav-wrap">
       <div class="container">
-        <div class="row g-0">
-          <div class="col-12 col-lg-3">
-            <div class="header-content bg-dark h-100 pt-6 pe-6 pb-6">
+        <nav class="navbar navbar-expand-lg floating-nav">
+          <a href="#home" class="brand-mark">
+            <span class="brand-badge">MR</span>
+            <span>Manoj R</span>
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+
+          <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+              <li class="nav-item">
+                <a class="nav-link active" href="#home">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#about">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#skills">Skills</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#experience">Experience</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#projects">Projects</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#education">Education</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#contact">Contact</a>
+              </li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
               <a
-                href="index.html"
-                class="navbar-brand d-inline-flex pb-5 wow fadeInUp"
-                data-wow-delay="0.1s"
+                href="https://github.com/MANOJ7263"
+                target="_blank"
+                class="btn btn-glass btn-sm px-3 py-2"
+                aria-label="GitHub"
               >
-                <h1 class="display-6 text-white mb-0">Manoj R</h1>
+                <i class="fab fa-github me-1"></i> GitHub
               </a>
-              <div
-                class="text-start d-flex flex-column justify-content-center wow fadeInUp"
-                data-wow-delay="0.3s"
+              <a
+                href="Manoj_R_Resume.pdf"
+                download="Manoj_R_Resume.pdf"
+                class="btn btn-gradient btn-sm px-3 py-2"
               >
-                <p class="text-white sub-title">👋 Hello I'm Manoj</p>
-                <h1
-                  class="display-6 text-white mb-0"
-                  style="font-size: 1.45rem; line-height: 1.4"
-                >
-                  Java Developer | Core Java, JDBC, SQL, Spring Boot & React |
-                  Building Backend & Full-Stack Applications
-                </h1>
+                <i class="fas fa-download me-1"></i> Resume
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-7 wow fadeInUp" data-wow-delay="0.1s">
+            <div class="availability-pill mb-4">
+              <span class="pulse-dot"></span>
+              Open to Entry-Level Java &amp; Full-Stack Engineer Roles
+            </div>
+
+            <h1 class="hero-title">
+              Hi, I’m <span class="text-gradient">Manoj R</span><br />
+              Java Full-Stack Developer
+            </h1>
+
+            <p class="fs-5 mb-4" style="color: #cbd5e1; max-width: 620px">
+              B.Tech AI &amp; Data Science graduate (2026) crafting reliable
+              backend services with
+              <strong class="text-white"
+                >Core Java, Spring Boot, JDBC &amp; MySQL</strong
+              >
+              alongside modern interactive interfaces in
+              <strong class="text-white">React.js &amp; Three.js</strong>.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <a href="#projects" class="btn btn-gradient px-4 py-2">
+                <i class="fas fa-rocket me-2"></i> Explore Projects
+              </a>
+              <a
+                href="Manoj_R_Resume.pdf"
+                download="Manoj_R_Resume.pdf"
+                class="btn btn-glass px-4 py-2"
+              >
+                <i class="fas fa-file-pdf me-2"></i> Download Resume
+              </a>
+              <a
+                href="https://www.linkedin.com/in/manoj-r-103b6b242/"
+                target="_blank"
+                class="btn btn-glass px-3 py-2"
+              >
+                <i class="fab fa-linkedin-in me-1"></i> LinkedIn
+              </a>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="hero-metric-box">
+                <div class="hero-metric-val">8.05 CGPA</div>
+                <div class="hero-metric-lbl">B.Tech AI &amp; DS (2026)</div>
+              </div>
+              <div class="hero-metric-box">
+                <div class="hero-metric-val">6 Live Demos</div>
+                <div class="hero-metric-lbl">Backend, Desktop &amp; 3D</div>
+              </div>
+              <div class="hero-metric-box">
+                <div class="hero-metric-val">100+ DSA</div>
+                <div class="hero-metric-lbl">Core Java Practice</div>
               </div>
             </div>
           </div>
-          <div class="col-12 col-lg-9">
-            <div class="header-img d-flex h-100 pt-6 ps-6 pb-6">
-              <div class="row g-4 align-items-center w-100">
-                <div class="col-xl-7 wow fadeInUp" data-wow-delay="0.1s">
-                  <span
-                    class="d-inline-flex align-items-center px-3 py-1 rounded-pill mb-3 fw-semibold"
-                    style="
-                      background: rgba(1, 95, 201, 0.1);
-                      color: #015fc9;
-                      font-size: 0.85rem;
-                    "
-                  >
-                    <i
-                      class="fas fa-circle me-2"
-                      style="font-size: 0.5rem; color: #198754"
-                    ></i>
-                    Open to Java Full-Stack Roles
-                  </span>
-                  <h1
-                    class="display-6 mb-3"
-                    style="
-                      font-size: 2.5rem;
-                      line-height: 1.15;
-                      font-weight: 800;
-                    "
-                  >
-                    Manoj R <br />
-                    <span
-                      class="text-primary"
-                      style="font-size: 1.45rem; font-weight: 600"
-                      >Java Full-Stack Developer</span
-                    >
-                  </h1>
-                  <p class="mb-4" style="line-height: 1.7">
-                    Motivated and detail-oriented B.Tech graduate (2026) in
-                    Artificial Intelligence and Data Science. Experienced in
-                    Core Java, JDBC, SQL, Spring Boot, React, and MySQL—building
-                    scalable backend services and interactive full-stack
-                    applications.
-                  </p>
 
-                  <div class="d-flex flex-wrap gap-4 mb-4">
-                    <div class="d-flex align-items-center">
-                      <i class="fas fa-map-marker-alt text-primary me-2"></i>
-                      <span class="text-dark">Coimbatore, Tamil Nadu</span>
-                    </div>
-                    <div class="d-flex align-items-center">
-                      <i class="fas fa-envelope text-primary me-2"></i>
-                      <a
-                        href="mailto:manojraja7263@gmail.com"
-                        class="text-dark text-decoration-none"
-                        >manojraja7263@gmail.com</a
-                      >
+          <!-- Right Column: DeveloperProfile.java IDE Card -->
+          <div class="col-lg-5 wow fadeInUp" data-wow-delay="0.25s">
+            <div class="ide-card">
+              <div class="ide-header">
+                <div class="ide-dots">
+                  <span style="background: #ff5f56"></span>
+                  <span style="background: #ffbd2e"></span>
+                  <span style="background: #27c93f"></span>
+                </div>
+                <span class="ide-filename">DeveloperProfile.java</span>
+                <span
+                  style="
+                    font-family: var(--font-mono);
+                    font-size: 0.7rem;
+                    color: #38bdf8;
+                  "
+                  >JDK 17+</span
+                >
+              </div>
+              <pre
+                class="ide-code"
+              ><code><span class="tok-kw">public class</span> <span class="tok-cls">ManojR</span> {
+  <span class="tok-cls">String</span> role = <span class="tok-str">"Java Full-Stack Developer"</span>;
+  <span class="tok-cls">String</span> location = <span class="tok-str">"Coimbatore, India"</span>;
+  <span class="tok-kw">double</span> cgpa = <span class="tok-num">8.05</span>;
+
+  <span class="tok-cls">String</span>[] backend = {
+    <span class="tok-str">"Core Java"</span>, <span class="tok-str">"Spring Boot"</span>,
+    <span class="tok-str">"JDBC"</span>, <span class="tok-str">"Hibernate"</span>, <span class="tok-str">"REST APIs"</span>
+  };
+
+  <span class="tok-cls">String</span>[] frontendAnd3D = {
+    <span class="tok-str">"React.js"</span>, <span class="tok-str">"React Native"</span>, <span class="tok-str">"Three.js"</span>
+  };
+
+  <span class="tok-cls">String</span> database = <span class="tok-str">"MySQL &amp; SQL"</span>;
+
+  <span class="tok-com">// Ready to ship production code</span>
+  <span class="tok-kw">boolean</span> openToWork = <span class="tok-kw">true</span>;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section (Single Profile Photo) -->
+    <section id="about" class="section-spacer">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
+            <div class="profile-frame">
+              <img src="img/manojprofile.JPG?v=2" alt="Manoj R" />
+              <div class="profile-caption-bar">
+                <div>
+                  <div class="fw-bold text-white">Manoj R</div>
+                  <div style="font-size: 0.74rem; color: #94a3b8">
+                    Coimbatore, Tamil Nadu
+                  </div>
+                </div>
+                <div class="d-flex gap-2">
+                  <a
+                    href="https://github.com/MANOJ7263"
+                    target="_blank"
+                    class="btn btn-glass btn-sm px-2 py-1"
+                    aria-label="GitHub"
+                  >
+                    <i class="fab fa-github"></i>
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/manoj-r-103b6b242/"
+                    target="_blank"
+                    class="btn btn-glass btn-sm px-2 py-1"
+                    aria-label="LinkedIn"
+                  >
+                    <i class="fab fa-linkedin-in"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-8 wow fadeInUp" data-wow-delay="0.2s">
+            <span class="section-eyebrow">
+              <i class="fas fa-user-astronaut"></i> About Me
+            </span>
+            <h2 class="section-heading">
+              Engineering Clean Backends &amp; Intuitive User Experiences
+            </h2>
+            <p class="mb-4" style="color: #cbd5e1">
+              I am a 2026 B.Tech Artificial Intelligence &amp; Data Science
+              graduate from Hindusthan Institute of Technology, Coimbatore,
+              currently sharpening enterprise full-stack development at QSpiders
+              &amp; JSpiders. From event-driven microservices with Camunda BPM
+              &amp; ActiveMQ to interactive 3D engineering tools with Three.js,
+              I focus on clean architecture, database normalization, and
+              responsive interfaces.
+            </p>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <div class="focus-mini-card">
+                  <i class="fas fa-server text-info mb-2"></i>
+                  <h6 class="mb-1">Backend Engineering</h6>
+                  <p class="mb-0 small">
+                    OOPs, Collections, Stream API, Multithreading, Spring Boot
+                    &amp; JWT Security.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="focus-mini-card">
+                  <i class="fas fa-database text-info mb-2"></i>
+                  <h6 class="mb-1">Database Systems</h6>
+                  <p class="mb-0 small">
+                    MySQL schema design, complex Joins, Subqueries, JDBC &amp;
+                    Hibernate ORM.
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="focus-mini-card">
+                  <i class="fas fa-cubes text-info mb-2"></i>
+                  <h6 class="mb-1">Frontend &amp; 3D Apps</h6>
+                  <p class="mb-0 small">
+                    React.js, React Native (Expo), TypeScript, JavaScript &amp;
+                    Three.js CAD views.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <a
+                href="Manoj_R_Resume.pdf"
+                download="Manoj_R_Resume.pdf"
+                class="btn btn-gradient px-4 py-2"
+              >
+                <i class="fas fa-download me-2"></i> Download My CV
+              </a>
+              <span class="small">
+                <i class="fas fa-envelope me-1 text-info"></i>
+                <a href="mailto:manojraja7263@gmail.com"
+                  >manojraja7263@gmail.com</a
+                >
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Bento Section -->
+    <section id="skills" class="section-spacer">
+      <div class="container">
+        <div class="mb-5 wow fadeInUp" data-wow-delay="0.1s">
+          <span class="section-eyebrow">
+            <i class="fas fa-layer-group"></i> Tech Stack
+          </span>
+          <h2 class="section-heading">Technical Expertise</h2>
+          <p class="mb-0" style="max-width: 620px">
+            Categorized skills built through academic engineering, industry
+            virtual internships, and hands-on Java Full-Stack training.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
+            <div class="glass-card glass-card-hover p-4 h-100">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="skill-icon-box"><i class="fas fa-code"></i></span>
+                <h5 class="mb-0">Languages</h5>
+              </div>
+              <p class="small mb-3">
+                OOPs, Collections Framework, Exception Handling, Multithreading
+                &amp; Java 8 Streams.
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="skill-pill"
+                  ><i class="fab fa-java text-info"></i> Core Java</span
+                >
+                <span class="skill-pill"
+                  ><i class="fas fa-database text-info"></i> SQL</span
+                >
+                <span class="skill-pill"
+                  ><i class="fab fa-js text-info"></i> JavaScript</span
+                >
+                <span class="skill-pill">TypeScript</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.15s">
+            <div class="glass-card glass-card-hover p-4 h-100">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="skill-icon-box"
+                  ><i class="fas fa-server"></i
+                ></span>
+                <h5 class="mb-0">Backend &amp; Architecture</h5>
+              </div>
+              <p class="small mb-3">
+                Secure REST APIs, BPM orchestration, asynchronous messaging, and
+                desktop Swing/JDBC apps.
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="skill-pill">Spring Boot</span>
+                <span class="skill-pill">Spring Security / JWT</span>
+                <span class="skill-pill">Hibernate</span>
+                <span class="skill-pill">JDBC</span>
+                <span class="skill-pill">REST APIs</span>
+                <span class="skill-pill">Java Swing</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
+            <div class="glass-card glass-card-hover p-4 h-100">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="skill-icon-box"
+                  ><i class="fas fa-desktop"></i
+                ></span>
+                <h5 class="mb-0">Frontend &amp; 3D Mobile</h5>
+              </div>
+              <p class="small mb-3">
+                Responsive web interfaces, state management, interactive maps,
+                and WebGL 3D viewports.
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="skill-pill"
+                  ><i class="fab fa-react text-info"></i> React.js</span
+                >
+                <span class="skill-pill">React Native / Expo</span>
+                <span class="skill-pill">Three.js</span>
+                <span class="skill-pill"
+                  ><i class="fab fa-html5 text-info"></i> HTML5</span
+                >
+                <span class="skill-pill"
+                  ><i class="fab fa-css3-alt text-info"></i> CSS3</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 wow fadeInUp" data-wow-delay="0.25s">
+            <div class="glass-card glass-card-hover p-4 h-100">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="skill-icon-box"
+                  ><i class="fas fa-database"></i
+                ></span>
+                <h5 class="mb-0">Databases &amp; Querying</h5>
+              </div>
+              <p class="small mb-3">
+                Relational schema modeling, Primary/Foreign keys, Normalization,
+                Joins, Subqueries, and DDL/DML/TCL transaction control.
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="skill-pill">MySQL</span>
+                <span class="skill-pill">MySQL Workbench</span>
+                <span class="skill-pill">Database-per-Service</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+            <div class="glass-card glass-card-hover p-4 h-100">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="skill-icon-box"><i class="fas fa-tools"></i></span>
+                <h5 class="mb-0">Developer Tools &amp; Workflow</h5>
+              </div>
+              <p class="small mb-3">
+                Version control, API testing, dependency management, and UI
+                prototyping tools.
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="skill-pill"
+                  ><i class="fab fa-git-alt text-info"></i> Git</span
+                >
+                <span class="skill-pill"
+                  ><i class="fab fa-github text-info"></i> GitHub</span
+                >
+                <span class="skill-pill">Maven</span>
+                <span class="skill-pill">IntelliJ IDEA</span>
+                <span class="skill-pill">Eclipse</span>
+                <span class="skill-pill">Postman</span>
+                <span class="skill-pill"
+                  ><i class="fab fa-figma text-info"></i> Figma</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section-spacer">
+      <div class="container">
+        <div class="mb-5 wow fadeInUp" data-wow-delay="0.1s">
+          <span class="section-eyebrow">
+            <i class="fas fa-briefcase"></i> Experience &amp; Training
+          </span>
+          <h2 class="section-heading">Hands-On Engineering Journey</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item wow fadeInUp" data-wow-delay="0.1s">
+            <span class="timeline-dot"></span>
+            <div class="glass-card glass-card-hover p-4">
+              <div
+                class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"
+              >
+                <div>
+                  <h4 class="mb-1">Java Full Stack Developer Trainee</h4>
+                  <div class="text-info fw-semibold small">
+                    QSpiders &amp; JSpiders, Coimbatore
+                  </div>
+                </div>
+                <span class="timeline-date">2025 – Present</span>
+              </div>
+              <p class="mb-0">
+                Intensive full-stack engineering training covering Core Java
+                (OOPs, Collections, Multithreading, Exception Handling), SQL,
+                MySQL, JDBC, Hibernate, and React.js. Built end-to-end backend
+                and desktop database applications while completing technical
+                presentations, coding drills, and mock interviews.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item wow fadeInUp" data-wow-delay="0.2s">
+            <span class="timeline-dot"></span>
+            <div class="glass-card glass-card-hover p-4">
+              <div
+                class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"
+              >
+                <div>
+                  <h4 class="mb-1">
+                    Virtual Intern — Java Full Stack Development
+                  </h4>
+                  <div class="text-info fw-semibold small">
+                    Infosys Springboard
+                  </div>
+                </div>
+                <span class="timeline-date">2024</span>
+              </div>
+              <p class="mb-0">
+                Engineered <strong>NeuroFleetX</strong>, an AI-driven urban
+                mobility system using Java, Spring Boot, MySQL, and REST APIs.
+                Implemented fleet management, booking workflows, role-based
+                authentication via Spring Security &amp; JWT, and intelligent
+                route optimization.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item wow fadeInUp" data-wow-delay="0.3s">
+            <span class="timeline-dot"></span>
+            <div class="glass-card glass-card-hover p-4">
+              <div
+                class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"
+              >
+                <div>
+                  <h4 class="mb-1">Data Science Intern</h4>
+                  <div class="text-info fw-semibold small">
+                    TechnoHacks EduTech Official
+                  </div>
+                </div>
+                <span class="timeline-date">2024</span>
+              </div>
+              <p class="mb-0">
+                Developed predictive modeling pipelines including House Price
+                Prediction, Social Media Sentiment Analysis, and Telco Customer
+                Churn Prediction—applying data preprocessing, feature
+                engineering, and model evaluation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="section-spacer">
+      <div class="container">
+        <div
+          class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5 wow fadeInUp"
+          data-wow-delay="0.1s"
+        >
+          <div>
+            <span class="section-eyebrow">
+              <i class="fas fa-code-branch"></i> Featured Work
+            </span>
+            <h2 class="section-heading mb-1">Interactive Project Showcase</h2>
+            <p class="mb-0">
+              Click <strong>Live Demo</strong> on any card to launch the
+              interactive simulation inside the viewer.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all">All (6)</button>
+            <button class="filter-btn" data-filter="java">
+              Java &amp; Backend
+            </button>
+            <button class="filter-btn" data-filter="frontend3d">
+              3D &amp; Frontend
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-4" id="projectsGrid">
+          <!-- Project 1: Online Food -->
+          <div
+            class="col-lg-6 project-card-col wow fadeInUp"
+            data-category="java"
+            data-wow-delay="0.1s"
+          >
+            <article
+              class="glass-card glass-card-hover project-card"
+              data-project-url="projects/onlinefood.html"
+              data-project-title="Online Food Order Processing System"
+            >
+              <div class="project-thumb-wrap">
+                <img
+                  src="img/onlinefood.png"
+                  alt="Online Food Order Processing System"
+                />
+                <span class="project-category-badge">Microservices</span>
+              </div>
+              <div class="project-body">
+                <h4 class="mb-2">Online Food Order Processing System</h4>
+                <p class="small mb-3">
+                  Distributed backend order platform using a
+                  Database-per-Service architecture, Camunda BPM workflow
+                  orchestration, and ActiveMQ JMS messaging.
+                </p>
+                <ul class="project-feature-list">
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Camunda 7 BPM engine for automated order states</span>
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Async service triggers over ActiveMQ JMS queues</span>
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Isolated MySQL schemas per domain microservice</span>
+                  </li>
+                </ul>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                  <span class="tech-tag">Spring Boot</span>
+                  <span class="tech-tag">Camunda BPM</span>
+                  <span class="tech-tag">ActiveMQ</span>
+                  <span class="tech-tag">MySQL</span>
+                  <span class="tech-tag">React</span>
+                </div>
+                <div class="d-flex gap-2 mt-auto">
+                  <a
+                    href="https://github.com/MANOJ7263/OnlineFood"
+                    target="_blank"
+                    class="btn btn-glass btn-sm px-3 py-2"
+                  >
+                    <i class="fab fa-github me-1"></i> GitHub
+                  </a>
+                  <button
+                    class="btn btn-gradient btn-sm px-3 py-2 open-project-btn"
+                    data-project-url="projects/onlinefood.html"
+                    data-project-title="Online Food Order Processing System"
+                  >
+                    <i class="fas fa-play me-1"></i> Live Demo
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Project 2: NeuroFleetX -->
+          <div
+            class="col-lg-6 project-card-col wow fadeInUp"
+            data-category="java"
+            data-wow-delay="0.15s"
+          >
+            <article
+              class="glass-card glass-card-hover project-card"
+              data-project-url="projects/neurofleetx.html"
+              data-project-title="NeuroFleetX - AI Urban Fleet & Traffic Intelligence"
+            >
+              <div class="project-thumb-wrap">
+                <img src="img/neurofleetx.png" alt="NeuroFleetX Dashboard" />
+                <span class="project-category-badge">Spring Boot + AI</span>
+              </div>
+              <div class="project-body">
+                <h4 class="mb-2">
+                  NeuroFleetX: Urban Fleet &amp; Traffic Intelligence
+                </h4>
+                <p class="small mb-3">
+                  AI-driven urban mobility &amp; fleet dispatch dashboard built
+                  during the Infosys Virtual Internship with JWT-secured APIs.
+                </p>
+                <ul class="project-feature-list">
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span
+                      >Live Leaflet.js tracking for fleet &amp; congestion</span
+                    >
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span
+                      >Dynamic route recalculation on traffic incidents</span
+                    >
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Role-based access via Spring Security &amp; JWT</span>
+                  </li>
+                </ul>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                  <span class="tech-tag">Java</span>
+                  <span class="tech-tag">Spring Boot</span>
+                  <span class="tech-tag">JWT</span>
+                  <span class="tech-tag">React</span>
+                  <span class="tech-tag">Leaflet.js</span>
+                </div>
+                <div class="d-flex gap-2 mt-auto">
+                  <a
+                    href="https://github.com/MANOJ7263/NeuroFleetX-AI-Powered-Urban-Fleet-and-Traffic-Intelligence"
+                    target="_blank"
+                    class="btn btn-glass btn-sm px-3 py-2"
+                  >
+                    <i class="fab fa-github me-1"></i> GitHub
+                  </a>
+                  <button
+                    class="btn btn-gradient btn-sm px-3 py-2 open-project-btn"
+                    data-project-url="projects/neurofleetx.html"
+                    data-project-title="NeuroFleetX - AI Urban Fleet & Traffic Intelligence"
+                  >
+                    <i class="fas fa-play me-1"></i> Live Demo
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Project 3: Desktop Student Management System -->
+          <div
+            class="col-lg-6 project-card-col wow fadeInUp"
+            data-category="java"
+            data-wow-delay="0.2s"
+          >
+            <article
+              class="glass-card glass-card-hover project-card"
+              data-project-url="projects/desktop-student-management-system.html"
+              data-project-title="Desktop Student Management System"
+            >
+              <div class="project-thumb-wrap">
+                <img
+                  src="img/student_management.png"
+                  alt="Desktop Student Management System"
+                />
+                <span class="project-category-badge">Java Swing + JDBC</span>
+              </div>
+              <div class="project-body">
+                <h4 class="mb-2">Desktop Student Management System</h4>
+                <p class="small mb-3">
+                  Windowed student registration and administration client built
+                  with Java Swing (`JFrame`, `JTable`) backed by MySQL over
+                  JDBC.
+                </p>
+                <ul class="project-feature-list">
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span
+                      >Full admin CRUD: add, update, delete &amp; search</span
+                    >
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Prepared JDBC queries synced with MySQL tables</span>
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span
+                      >Interactive simulated JFrame &amp; SQL console demo</span
+                    >
+                  </li>
+                </ul>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                  <span class="tech-tag">Java Swing</span>
+                  <span class="tech-tag">JDBC</span>
+                  <span class="tech-tag">MySQL</span>
+                  <span class="tech-tag">Maven</span>
+                </div>
+                <div class="d-flex gap-2 mt-auto">
+                  <a
+                    href="https://github.com/MANOJ7263/desktopStudentmanagmentSystem_1"
+                    target="_blank"
+                    class="btn btn-glass btn-sm px-3 py-2"
+                  >
+                    <i class="fab fa-github me-1"></i> GitHub
+                  </a>
+                  <button
+                    class="btn btn-gradient btn-sm px-3 py-2 open-project-btn"
+                    data-project-url="projects/desktop-student-management-system.html"
+                    data-project-title="Desktop Student Management System"
+                  >
+                    <i class="fas fa-play me-1"></i> Live Demo
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Project 4: Simple Java Billing Console -->
+          <div
+            class="col-lg-6 project-card-col wow fadeInUp"
+            data-category="java"
+            data-wow-delay="0.25s"
+          >
+            <article
+              class="glass-card glass-card-hover project-card"
+              data-project-url="projects/simple-java-billing-console.html"
+              data-project-title="Simple Java Billing Console"
+            >
+              <div class="project-thumb-wrap">
+                <img
+                  src="img/simple-java-billing-console.png"
+                  alt="Simple Java Billing Console"
+                />
+                <span class="project-category-badge">Core Java CLI</span>
+              </div>
+              <div class="project-body">
+                <h4 class="mb-2">Supermarket Billing Console System</h4>
+                <p class="small mb-3">
+                  Terminal-based POS &amp; inventory billing register connecting
+                  Core Java workflows directly with MySQL transactions via JDBC.
+                </p>
+                <ul class="project-feature-list">
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Interactive CLI cart, search &amp; SKU lookup</span>
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span>Transactional stock updates &amp; CRUD accuracy</span>
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span
+                      >Automated formatted invoice &amp; receipt export</span
+                    >
+                  </li>
+                </ul>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                  <span class="tech-tag">Core Java</span>
+                  <span class="tech-tag">JDBC</span>
+                  <span class="tech-tag">MySQL</span>
+                  <span class="tech-tag">SQL</span>
+                </div>
+                <div class="d-flex gap-2 mt-auto">
+                  <a
+                    href="https://github.com/MANOJ7263/simple-java-billing-console"
+                    target="_blank"
+                    class="btn btn-glass btn-sm px-3 py-2"
+                  >
+                    <i class="fab fa-github me-1"></i> GitHub
+                  </a>
+                  <button
+                    class="btn btn-gradient btn-sm px-3 py-2 open-project-btn"
+                    data-project-url="projects/simple-java-billing-console.html"
+                    data-project-title="Simple Java Billing Console"
+                  >
+                    <i class="fas fa-play me-1"></i> Live Demo
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Project 5: Mr. Fabricator (PipeFab 3D) -->
+          <div
+            class="col-lg-6 project-card-col wow fadeInUp"
+            data-category="frontend3d"
+            data-wow-delay="0.3s"
+          >
+            <article
+              class="glass-card glass-card-hover project-card"
+              data-project-url="projects/mr-fabricator.html"
+              data-project-title="Mr. Fabricator (PipeFab 3D)"
+            >
+              <div class="project-thumb-wrap">
+                <img
+                  src="img/mr-fabricator.jpg"
+                  alt="Mr. Fabricator PipeFab 3D"
+                />
+                <span class="project-category-badge">3D CAD &amp; Mobile</span>
+              </div>
+              <div class="project-body">
+                <h4 class="mb-2">Mr. Fabricator (PipeFab 3D)</h4>
+                <p class="small mb-3">
+                  Interactive 3D pipe design &amp; ASME fitting CAD mobile/web
+                  app built with React Native, Expo, TypeScript, and Three.js.
+                </p>
+                <ul class="project-feature-list">
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span
+                      >Real-time 3D viewport for pipes, elbows, tees &amp;
+                      flanges</span
+                    >
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span>ASME B16.9 / B16.5 NPS &amp; Schedule presets</span>
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span
+                      >Live ID, wall area, volume &amp; weight calculation</span
+                    >
+                  </li>
+                </ul>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                  <span class="tech-tag">React Native</span>
+                  <span class="tech-tag">Expo</span>
+                  <span class="tech-tag">TypeScript</span>
+                  <span class="tech-tag">Three.js</span>
+                  <span class="tech-tag">Zustand</span>
+                </div>
+                <div class="d-flex gap-2 mt-auto">
+                  <a
+                    href="https://github.com/MANOJ7263/Mr.Fabricator-.git"
+                    target="_blank"
+                    class="btn btn-glass btn-sm px-3 py-2"
+                  >
+                    <i class="fab fa-github me-1"></i> GitHub
+                  </a>
+                  <button
+                    class="btn btn-gradient btn-sm px-3 py-2 open-project-btn"
+                    data-project-url="projects/mr-fabricator.html"
+                    data-project-title="Mr. Fabricator (PipeFab 3D)"
+                  >
+                    <i class="fas fa-play me-1"></i> Live Demo
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Project 6: Simple Online Book Store -->
+          <div
+            class="col-lg-6 project-card-col wow fadeInUp"
+            data-category="frontend3d"
+            data-wow-delay="0.35s"
+          >
+            <article
+              class="glass-card glass-card-hover project-card"
+              data-project-url="projects/simple-online-book-store/index.html"
+              data-project-title="Simple Online Book Store"
+            >
+              <div class="project-thumb-wrap">
+                <img
+                  src="img/simple-online-book-store.png"
+                  alt="Simple Online Book Store"
+                />
+                <span class="project-category-badge">Web Storefront</span>
+              </div>
+              <div class="project-body">
+                <h4 class="mb-2">Stardust Books — Online Book Store</h4>
+                <p class="small mb-3">
+                  Responsive frontend e-commerce bookstore featuring dynamic
+                  category filtering, quick-view modals, dark/light toggle, and
+                  cart persistence.
+                </p>
+                <ul class="project-feature-list">
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span
+                      >Client-side cart with quantity &amp; subtotal math</span
+                    >
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span
+                      >Instant search, genre filters &amp; price sorting</span
+                    >
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i>
+                    <span
+                      >Mobile-first responsive CSS grid &amp; drawer UI</span
+                    >
+                  </li>
+                </ul>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                  <span class="tech-tag">HTML5</span>
+                  <span class="tech-tag">CSS3</span>
+                  <span class="tech-tag">JavaScript</span>
+                </div>
+                <div class="d-flex gap-2 mt-auto">
+                  <a
+                    href="https://github.com/MANOJ7263/simple-online-book-store.git"
+                    target="_blank"
+                    class="btn btn-glass btn-sm px-3 py-2"
+                  >
+                    <i class="fab fa-github me-1"></i> GitHub
+                  </a>
+                  <button
+                    class="btn btn-gradient btn-sm px-3 py-2 open-project-btn"
+                    data-project-url="projects/simple-online-book-store/index.html"
+                    data-project-title="Simple Online Book Store"
+                  >
+                    <i class="fas fa-play me-1"></i> Live Demo
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications Section -->
+    <section id="education" class="section-spacer">
+      <div class="container">
+        <div class="mb-5 wow fadeInUp" data-wow-delay="0.1s">
+          <span class="section-eyebrow">
+            <i class="fas fa-graduation-cap"></i> Credentials
+          </span>
+          <h2 class="section-heading">Education &amp; Certifications</h2>
+        </div>
+
+        <div class="row g-4">
+          <!-- Academic Column -->
+          <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+            <div class="glass-card p-4 h-100">
+              <h5 class="mb-4 text-info">
+                <i class="fas fa-university me-2"></i>Academic Background
+              </h5>
+
+              <div
+                class="mb-4 pb-3 border-bottom border-secondary border-opacity-25"
+              >
+                <div
+                  class="d-flex justify-content-between align-items-center mb-1"
+                >
+                  <h6 class="mb-0">
+                    B.Tech — Artificial Intelligence &amp; Data Science
+                  </h6>
+                  <span class="timeline-date">2022 – 2026</span>
+                </div>
+                <div class="small text-white-50 mb-1">
+                  Hindusthan Institute of Technology, Coimbatore
+                </div>
+                <span class="tech-tag">CGPA: 8.05</span>
+              </div>
+
+              <div
+                class="mb-4 pb-3 border-bottom border-secondary border-opacity-25"
+              >
+                <div
+                  class="d-flex justify-content-between align-items-center mb-1"
+                >
+                  <h6 class="mb-0">HSC — State Board</h6>
+                  <span class="timeline-date">2020 – 2022</span>
+                </div>
+                <div class="small text-white-50 mb-1">
+                  Govt. Hr. Sec. School
+                </div>
+                <span class="tech-tag">Percentage: 86%</span>
+              </div>
+
+              <div>
+                <div
+                  class="d-flex justify-content-between align-items-center mb-1"
+                >
+                  <h6 class="mb-0">SSLC — State Board</h6>
+                  <span class="timeline-date">2018 – 2020</span>
+                </div>
+                <div class="small text-white-50 mb-1">Govt. High School</div>
+                <span class="tech-tag">Percentage: 77%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certifications & Proof Column -->
+          <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.2s">
+            <div class="glass-card p-4 h-100">
+              <h5 class="mb-4 text-info">
+                <i class="fas fa-certificate me-2"></i>Certifications &amp;
+                Practice
+              </h5>
+
+              <div
+                class="mb-3 pb-3 border-bottom border-secondary border-opacity-25"
+              >
+                <h6 class="mb-1">
+                  Infosys Springboard Virtual Internship Certificate
+                </h6>
+                <p class="small mb-0">
+                  Completed Java Full Stack Development internship delivering
+                  the NeuroFleetX Spring Boot &amp; REST API platform.
+                </p>
+              </div>
+
+              <div
+                class="mb-3 pb-3 border-bottom border-secondary border-opacity-25"
+              >
+                <h6 class="mb-1">
+                  Board Infinity — Java Full Stack Developer Specialization
+                </h6>
+                <p class="small mb-0">
+                  Coursera Specialization covering Core Java, backend services,
+                  databases, and frontend integration.
+                </p>
+              </div>
+
+              <div
+                class="mb-3 pb-3 border-bottom border-secondary border-opacity-25"
+              >
+                <h6 class="mb-1">
+                  IBM — Full Stack Software Developer Specialization
+                </h6>
+                <p class="small mb-0">
+                  Coursera Specialization in cloud-ready full-stack web and
+                  application engineering.
+                </p>
+              </div>
+
+              <div>
+                <h6 class="mb-1">Data Structures &amp; Algorithms in Java</h6>
+                <p class="small mb-0">
+                  Solved 100+ coding problems on HackerRank and LeetCode
+                  covering Arrays, Strings, Hashing, and OOP design.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-spacer">
+      <div class="container">
+        <div class="glass-card p-4 p-lg-5 wow fadeInUp" data-wow-delay="0.1s">
+          <div class="row g-5">
+            <div class="col-lg-5">
+              <span class="section-eyebrow">
+                <i class="fas fa-paper-plane"></i> Let’s Connect
+              </span>
+              <h2 class="section-heading">
+                Open to Java Developer Opportunities
+              </h2>
+              <p class="mb-4">
+                Looking for an entry-level Software Engineer or Java Full-Stack
+                Developer who writes clean code and ships real projects? Reach
+                out directly or send a message here.
+              </p>
+
+              <div class="d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="contact-icon-box"
+                    ><i class="fas fa-map-marker-alt"></i
+                  ></span>
+                  <div>
+                    <div class="small text-white-50">Location</div>
+                    <div class="text-white fw-semibold">
+                      Coimbatore, Tamil Nadu, India
                     </div>
                   </div>
-                  <div class="d-flex flex-wrap gap-2">
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                  <span class="contact-icon-box"
+                    ><i class="fas fa-envelope"></i
+                  ></span>
+                  <div>
+                    <div class="small text-white-50">Email</div>
                     <a
-                      class="btn btn-primary d-inline-flex align-items-center px-3 py-2"
-                      href="https://github.com/MANOJ7263"
-                      target="_blank"
-                      ><i class="fab fa-github me-2"></i> GitHub</a
+                      href="mailto:manojraja7263@gmail.com"
+                      class="fw-semibold text-decoration-none"
+                      >manojraja7263@gmail.com</a
                     >
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                  <span class="contact-icon-box"
+                    ><i class="fab fa-linkedin-in"></i
+                  ></span>
+                  <div>
+                    <div class="small text-white-50">LinkedIn</div>
                     <a
-                      class="btn btn-outline-primary d-inline-flex align-items-center px-3 py-2"
                       href="https://www.linkedin.com/in/manoj-r-103b6b242/"
                       target="_blank"
-                      ><i class="fab fa-linkedin-in me-2"></i> LinkedIn</a
+                      class="fw-semibold text-decoration-none"
+                      >linkedin.com/in/manoj-r-103b6b242</a
                     >
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                  <span class="contact-icon-box"
+                    ><i class="fab fa-github"></i
+                  ></span>
+                  <div>
+                    <div class="small text-white-50">GitHub</div>
                     <a
-                      class="btn btn-dark d-inline-flex align-items-center px-3 py-2"
-                      href="Manoj_R_Resume.pdf"
-                      download="Manoj_R_Resume.pdf"
-                      ><i class="fas fa-download me-2"></i> Download Resume</a
+                      href="https://github.com/MANOJ7263"
+                      target="_blank"
+                      class="fw-semibold text-decoration-none"
+                      >github.com/MANOJ7263</a
                     >
-                  </div>
-                </div>
-                <div class="col-xl-5 wow fadeInUp" data-wow-delay="0.3s">
-                  <div class="hero-snapshot-card">
-                    <div class="hero-snapshot-header">
-                      <div class="terminal-dots">
-                        <span style="background: #ff5f56"></span>
-                        <span style="background: #ffbd2e"></span>
-                        <span style="background: #27c93f"></span>
-                      </div>
-                      <span
-                        style="
-                          font-size: 0.78rem;
-                          color: rgba(255, 255, 255, 0.65);
-                          font-family: monospace;
-                        "
-                        >DeveloperProfile.java</span
-                      >
-                    </div>
-                    <div class="p-4">
-                      <div class="hero-stat-row">
-                        <span class="text-white-50">Degree</span>
-                        <span class="fw-semibold text-white"
-                          >B.Tech AI &amp; DS (2026)</span
-                        >
-                      </div>
-                      <div class="hero-stat-row">
-                        <span class="text-white-50">Academic Score</span>
-                        <span class="fw-semibold text-info">CGPA 8.05</span>
-                      </div>
-                      <div class="hero-stat-row">
-                        <span class="text-white-50">Backend Focus</span>
-                        <span class="fw-semibold text-white"
-                          >Java &bull; Spring Boot &bull; JDBC</span
-                        >
-                      </div>
-                      <div class="hero-stat-row">
-                        <span class="text-white-50">Frontend &amp; 3D</span>
-                        <span class="fw-semibold text-white"
-                          >React &bull; React Native &bull; Three.js</span
-                        >
-                      </div>
-                      <div class="hero-stat-row">
-                        <span class="text-white-50">Database</span>
-                        <span class="fw-semibold text-white"
-                          >MySQL &bull; SQL</span
-                        >
-                      </div>
-                      <div class="d-flex flex-wrap gap-2 mt-3 pt-1">
-                        <span
-                          class="badge bg-primary text-white py-1 px-2"
-                          style="font-weight: 500"
-                          >Core Java</span
-                        >
-                        <span
-                          class="badge bg-secondary text-white py-1 px-2"
-                          style="font-weight: 500"
-                          >Spring Boot</span
-                        >
-                        <span
-                          class="badge bg-secondary text-white py-1 px-2"
-                          style="font-weight: 500"
-                          >MySQL</span
-                        >
-                        <span
-                          class="badge bg-secondary text-white py-1 px-2"
-                          style="font-weight: 500"
-                          >React.js</span
-                        >
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Header End -->
 
-    <!-- About Start -->
-    <div class="container-fluid" id="pigraAbout">
-      <div class="container">
-        <div class="row g-0">
-          <div class="col-12 col-lg-3">
-            <div class="about-header bg-dark h-100 pt-6 pe-6 pb-6">
-              <div
-                class="text-start d-flex flex-column justify-content-center wow fadeInUp"
-                data-wow-delay="0.1s"
-              >
-                <p class="text-white sub-title">About Me</p>
-                <h1 class="display-6 text-white mb-0">
-                  Aspiring Java Developer and Software Engineer eager to
-                  contribute to innovative full-stack software solutions.
-                  Passionate about building scalable databases and interactive
-                  applications.
-                </h1>
-              </div>
-            </div>
-          </div>
-          <div class="col-12 col-lg-9">
-            <div class="about-content h-100 pt-6 ps-6 pb-6">
-              <div class="row g-5">
-                <div class="col-xl-5">
-                  <div
-                    class="about-img bg-light p-4 wow fadeInUp"
-                    data-wow-delay="0.1s"
-                  >
-                    <img
-                      src="img/manojprofile.JPG?v=2"
-                      class="img-fluid w-100"
-                      alt="Manoj R"
-                    />
-                    <div class="sosial-icon">
-                      <a
-                        class="btn btn-primary btn-sm-square mb-3"
-                        href="https://github.com/MANOJ7263"
-                        ><i class="fab fa-github text-white"></i
-                      ></a>
-                      <a
-                        class="btn btn-primary btn-sm-square mb-3"
-                        href="https://www.linkedin.com/in/manoj-r-103b6b242/"
-                        ><i class="fab fa-linkedin-in text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-xl-7 wow fadeInUp" data-wow-delay="0.3s">
-                  <h4 class="mb-4">Hello, I’m Manoj R</h4>
-                  <p class="mb-4">
-                    A motivated and detail-oriented B.Tech AI & DS candidate
-                    (2026 graduate) specializing in Java Full-Stack Development.
-                    I am highly passionate about software engineering, database
-                    design, and building scalable full-stack solutions. I
-                    possess deep technical skills in Core Java (OOPs,
-                    Collections, Stream API), relational databases (SQL, MySQL,
-                    JDBC, Hibernate), and front-end architectures (HTML, CSS,
-                    JavaScript, React.js).
-                  </p>
-                  <div class="row g-4 mb-4">
-                    <div class="col-6">
-                      <p class="mb-2">
-                        <strong class="fw-bold text-dark"
-                          ><i
-                            class="fas fa-map-marker-alt text-primary me-2"
-                          ></i
-                          >Location:</strong
-                        >
-                        Coimbatore, Tamil Nadu, India
-                      </p>
-                      <p class="mb-0">
-                        <strong class="fw-bold text-dark"
-                          ><i class="fas fa-envelope text-primary me-2"></i
-                          >Email:</strong
-                        >
-                        <a href="mailto:manojraja7263@gmail.com"
-                          >manojraja7263@gmail.com</a
-                        >
-                      </p>
-                    </div>
-                    <div class="col-6">
-                      <p class="mb-2">
-                        <strong class="fw-bold text-dark"
-                          ><i class="fab fa-linkedin text-primary me-2"></i
-                          >LinkedIn:</strong
-                        >
-                        <a
-                          href="https://www.linkedin.com/in/manoj-r-103b6b242/"
-                          target="_blank"
-                          >manoj-r-103b6b242</a
-                        >
-                      </p>
-                      <p class="mb-0">
-                        <strong class="fw-bold text-dark"
-                          ><i class="fab fa-github text-primary me-2"></i
-                          >GitHub:</strong
-                        >
-                        <a href="https://github.com/MANOJ7263" target="_blank"
-                          >MANOJ7263</a
-                        >
-                      </p>
-                    </div>
-                  </div>
-                  <a
-                    href="Manoj_R_Resume.pdf"
-                    download="Manoj_R_Resume.pdf"
-                    class="btn btn-primary py-2 px-4"
-                  >
-                    <i class="fas fa-download me-2"></i>Download My CV</a
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- About End -->
+            <div class="col-lg-7">
+              <form action="https://formspree.io/f/myzjqplr" method="POST">
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_template" value="table" />
 
-    <!-- Education Start -->
-    <div class="container-fluid" id="pigraEducation">
-      <div class="container">
-        <div class="row g-0">
-          <div class="col-lg-3">
-            <div class="education-header bg-dark h-100 pt-6 pe-6 pb-6">
-              <div
-                class="text-start d-flex flex-column justify-content-center wow fadeInUp"
-                data-wow-delay="0.1s"
-              >
-                <p class="text-white sub-title">Education & Certs</p>
-                <h1 class="display-6 text-white mb-0">
-                  Education & Certifications
-                </h1>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-9">
-            <div class="education-content h-100 pt-6 ps-6 pb-6">
-              <div class="row g-4">
-                <div class="col-12">
-                  <div
-                    class="education-item rounded p-4 h-100 wow fadeInUp"
-                    data-wow-delay="0.1s"
-                  >
-                    <div class="d-flex align-items-center mb-3">
-                      <p class="fs-5 mb-0 me-4">
-                        Hindusthan Institute of Technology
-                      </p>
-                      <div>
-                        <span class="fa fa-calendar me-1"></span> 2022 - 2026
-                      </div>
-                    </div>
-                    <h4 class="mb-3">
-                      B.Tech in Artificial Intelligence & Data Science
-                    </h4>
-                    <p class="mb-0">
-                      Anna University (Autonomous), Coimbatore | CGPA: 8.05
-                    </p>
-                  </div>
-                </div>
-                <div class="col-12">
-                  <div
-                    class="education-item rounded p-4 h-100 wow fadeInUp"
-                    data-wow-delay="0.2s"
-                  >
-                    <div class="d-flex align-items-center mb-3">
-                      <p class="fs-5 mb-0 me-4">Infosys Springboard</p>
-                      <div><span class="fa fa-calendar me-1"></span> 2024</div>
-                    </div>
-                    <h4 class="mb-3">Infosys Virtual Internship Certificate</h4>
-                    <p class="mb-0">
-                      Acquired hands-on experience in Java Full-Stack
-                      Development, software design patterns, and REST service
-                      orchestration. Successfully built the NeuroFleetX urban
-                      traffic intelligence simulator as part of the internship
-                      capstone project.
-                    </p>
-                  </div>
-                </div>
-                <div class="col-12">
-                  <div
-                    class="education-item rounded p-4 h-100 wow fadeInUp"
-                    data-wow-delay="0.3s"
-                  >
-                    <div class="d-flex align-items-center mb-3">
-                      <p class="fs-5 mb-0 me-4">Coding Accomplishments</p>
-                      <div>
-                        <span class="fa fa-award me-1"></span> Active Practice
-                      </div>
-                    </div>
-                    <h4 class="mb-3">Data Structures & Algorithm Practice</h4>
-                    <p class="mb-0">
-                      Solved 100+ coding challenges on online platforms
-                      (HackerRank, LeetCode), focusing on Arrays, Strings,
-                      Hashing, and Object-Oriented Problem Solving in Core Java.
-                    </p>
-                  </div>
-                </div>
-                <div class="col-12">
-                  <div
-                    class="education-item rounded p-4 h-100 wow fadeInUp"
-                    data-wow-delay="0.4s"
-                  >
-                    <div class="d-flex align-items-center mb-3">
-                      <p class="fs-5 mb-0 me-4">Govt. Hr. Sec. School</p>
-                      <div>
-                        <span class="fa fa-calendar me-1"></span> 2020 - 2022
-                      </div>
-                    </div>
-                    <h4 class="mb-3">HSC – State Board</h4>
-                    <p class="mb-0">Percentage: 86%</p>
-                  </div>
-                </div>
-                <div class="col-12">
-                  <div
-                    class="education-item rounded p-4 h-100 wow fadeInUp"
-                    data-wow-delay="0.5s"
-                  >
-                    <div class="d-flex align-items-center mb-3">
-                      <p class="fs-5 mb-0 me-4">Govt. High School</p>
-                      <div>
-                        <span class="fa fa-calendar me-1"></span> 2018 - 2020
-                      </div>
-                    </div>
-                    <h4 class="mb-3">SSLC – State Board</h4>
-                    <p class="mb-0">Percentage: 77%</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Education End -->
-
-    <!-- Experience Start -->
-    <div class="container-fluid" id="pigraExperience">
-      <div class="container">
-        <div class="row g-0">
-          <div class="col-lg-3">
-            <div class="experience-header bg-dark h-100 pt-6 pe-6 pb-6">
-              <div
-                class="text-start d-flex flex-column justify-content-center wow fadeInUp"
-                data-wow-delay="0.1s"
-              >
-                <p class="text-white sub-title">Experience</p>
-                <h1 class="display-6 text-white mb-0">
-                  My real work experience
-                </h1>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-9">
-            <div class="experience-content h-100 pt-6 ps-6 pb-6">
-              <div class="row g-4">
-                <div class="col-12">
-                  <div
-                    class="experience-item rounded p-4 h-100 wow fadeInUp"
-                    data-wow-delay="0.1s"
-                  >
-                    <div class="d-flex align-items-center mb-3">
-                      <p class="fs-5 mb-0 me-4">TechnoHacksEdu Tech Official</p>
-                      <div><span class="fa fa-calendar me-1"></span> 2024</div>
-                    </div>
-                    <h4 class="mb-3">Data Science Intern</h4>
-                    <p class="mb-0">
-                      I developed data-driven solutions with an emphasis on
-                      predictive analysis and modelling while working as a data
-                      scientist at Techno Hacks Edutech.Successfully worked on
-                      House Price Prediction, Social Media Sentiment Analysis,
-                      and Telco Customer Churn Prediction using machine learning
-                      techniques.Leveraged data preprocessing, feature
-                      engineering, and model evaluation to deliver accurate and
-                      actionable insights, helping to drive decision-making and
-                      business outcomes.
-                    </p>
-                  </div>
-                </div>
-                <div class="col-12">
-                  <div
-                    class="experience-item rounded p-4 h-100 wow fadeInUp"
-                    data-wow-delay="0.3s"
-                  >
-                    <div class="d-flex align-items-center mb-3">
-                      <p class="fs-5 mb-0 me-4">
-                        QSpiders & JSpiders, Coimbatore
-                      </p>
-                      <div>
-                        <span class="fa fa-calendar me-1"></span> 2025 - Present
-                      </div>
-                    </div>
-                    <h4 class="mb-3">Java Full Stack Developer Trainee</h4>
-                    <p class="mb-0">
-                      Undergoing intensive professional training in Java Full
-                      Stack Development. Gained hands-on expertise in Core Java
-                      (OOPs, Collections, Multithreading, Exception Handling),
-                      Relational Databases (SQL, MySQL, JDBC, Hibernate), and
-                      Web Technologies (HTML, CSS, JavaScript, React.js). Built
-                      multiple full-stack and console-based projects,
-                      implementing robust database designs and software
-                      architectures. Actively participating in technical
-                      presentations, coding challenges, and mock interviews.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Exparience End -->
-
-    <!-- Skills Start -->
-    <div class="container-fluid" id="pigraSkills">
-      <div class="container">
-        <div class="row g-0">
-          <div class="col-lg-3">
-            <div class="skills-header h-100 bg-dark pt-6 pe-6 pb-6">
-              <div
-                class="text-start d-flex flex-column justify-content-center wow fadeInUp"
-                data-wow-delay="0.1s"
-              >
-                <p class="text-white sub-title">Skills</p>
-                <h1 class="display-6 text-white mb-0">Technical Expertise</h1>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-9">
-            <div class="skills-content h-100 pt-6 ps-6 pb-6">
-              <div class="row g-4">
-                <!-- Languages -->
-                <div class="col-12 col-md-6 col-xl-4">
-                  <div
-                    class="skills-item rounded p-4 h-100 wow fadeInUp"
-                    data-wow-delay="0.1s"
-                    style="
-                      background: #f2f5f9;
-                      border: 1px solid rgba(22, 36, 61, 0.08);
-                      box-shadow: 0 4px 16px rgba(22, 36, 61, 0.04);
-                    "
-                  >
-                    <h4 class="mb-3 text-primary">
-                      <i class="fas fa-code me-2"></i>Languages
-                    </h4>
-                    <div class="d-flex flex-wrap gap-2">
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        ><i class="fab fa-java text-primary me-2"></i>Java (Core
-                        Java)</span
-                      >
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        ><i class="fas fa-database text-primary me-2"></i
-                        >SQL</span
-                      >
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        ><i class="fab fa-js-square text-primary me-2"></i
-                        >JavaScript</span
-                      >
-                    </div>
-                  </div>
-                </div>
-                <!-- Backend Development -->
-                <div class="col-12 col-md-6 col-xl-4">
-                  <div
-                    class="skills-item rounded p-4 h-100 wow fadeInUp"
-                    data-wow-delay="0.2s"
-                    style="
-                      background: #f2f5f9;
-                      border: 1px solid rgba(22, 36, 61, 0.08);
-                      box-shadow: 0 4px 16px rgba(22, 36, 61, 0.04);
-                    "
-                  >
-                    <h4 class="mb-3 text-primary">
-                      <i class="fas fa-server me-2"></i>Backend Development
-                    </h4>
-                    <div class="d-flex flex-wrap gap-2">
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        >Spring Boot</span
-                      >
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        >Hibernate</span
-                      >
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        >JDBC</span
-                      >
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        >REST APIs</span
-                      >
-                    </div>
-                  </div>
-                </div>
-                <!-- Frontend Development -->
-                <div class="col-12 col-md-6 col-xl-4">
-                  <div
-                    class="skills-item rounded p-4 h-100 wow fadeInUp"
-                    data-wow-delay="0.3s"
-                    style="
-                      background: #f2f5f9;
-                      border: 1px solid rgba(22, 36, 61, 0.08);
-                      box-shadow: 0 4px 16px rgba(22, 36, 61, 0.04);
-                    "
-                  >
-                    <h4 class="mb-3 text-primary">
-                      <i class="fas fa-desktop me-2"></i>Frontend
-                    </h4>
-                    <div class="d-flex flex-wrap gap-2">
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        ><i class="fab fa-react text-primary me-2"></i
-                        >React.js</span
-                      >
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        ><i class="fab fa-html5 text-primary me-2"></i
-                        >HTML5</span
-                      >
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        ><i class="fab fa-css3-alt text-primary me-2"></i
-                        >CSS3</span
-                      >
-                    </div>
-                  </div>
-                </div>
-                <!-- Database -->
-                <div class="col-12 col-md-6 col-xl-4">
-                  <div
-                    class="skills-item rounded p-4 h-100 wow fadeInUp"
-                    data-wow-delay="0.4s"
-                    style="
-                      background: #f2f5f9;
-                      border: 1px solid rgba(22, 36, 61, 0.08);
-                      box-shadow: 0 4px 16px rgba(22, 36, 61, 0.04);
-                    "
-                  >
-                    <h4 class="mb-3 text-primary">
-                      <i class="fas fa-hdd me-2"></i>Databases
-                    </h4>
-                    <div class="d-flex flex-wrap gap-2">
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        >MySQL</span
-                      >
-                    </div>
-                  </div>
-                </div>
-                <!-- Tools -->
-                <div class="col-12 col-md-6 col-xl-8">
-                  <div
-                    class="skills-item rounded p-4 h-100 wow fadeInUp"
-                    data-wow-delay="0.5s"
-                    style="
-                      background: #f2f5f9;
-                      border: 1px solid rgba(22, 36, 61, 0.08);
-                      box-shadow: 0 4px 16px rgba(22, 36, 61, 0.04);
-                    "
-                  >
-                    <h4 class="mb-3 text-primary">
-                      <i class="fas fa-tools me-2"></i>Tools & Tech
-                    </h4>
-                    <div class="d-flex flex-wrap gap-2">
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        ><i class="fab fa-git-alt text-primary me-2"></i
-                        >Git</span
-                      >
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        ><i class="fab fa-github text-primary me-2"></i
-                        >GitHub</span
-                      >
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        >Maven</span
-                      >
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        >IntelliJ IDEA</span
-                      >
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        >Postman</span
-                      >
-                      <span
-                        class="badge bg-dark border border-secondary text-white py-2 px-3"
-                        ><i class="fab fa-figma text-primary me-2"></i
-                        >Figma</span
-                      >
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Skills End -->
-
-    <!-- Portfolio Start -->
-    <div class="container-fluid" id="pigraProjects">
-      <div class="container">
-        <div class="row g-0">
-          <div class="col-lg-3">
-            <div class="portfolio-header h-100 bg-dark pt-6 pe-6 pb-6">
-              <div
-                class="text-start d-flex flex-column justify-content-center wow fadeInUp"
-                data-wow-delay="0.1s"
-              >
-                <p class="text-white sub-title">Portfolio</p>
-                <h1 class="display-6 text-white mb-0">My Recent Works</h1>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-9">
-            <div class="portfolio-content h-100 pt-6 ps-6 pb-6">
-              <!-- Project 1: Online Food -->
-              <div
-                class="portfolio-item py-5 border-bottom wow fadeInUp"
-                data-wow-delay="0.1s"
-                data-project-url="projects/onlinefood.html"
-                data-project-title="Online Food Order Processing System"
-              >
-                <div class="row g-4 align-items-center">
-                  <div class="col-xl-7">
-                    <span
-                      class="text-primary font-weight-bold text-uppercase"
-                      style="font-size: 0.85rem; letter-spacing: 1px"
-                      >Microservices & Orchestration</span
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small text-white-50" for="name"
+                      >Your Name</label
                     >
-                    <h3
-                      class="display-6 mb-3"
-                      style="
-                        font-size: 1.8rem;
-                        font-weight: 700;
-                        color: #16243d;
-                      "
-                    >
-                      Online Food Order Processing System
-                    </h3>
-                    <p
-                      class="text-muted mb-3"
-                      style="font-size: 0.95rem; line-height: 1.6"
-                    >
-                      A distributed backend order processing system leveraging a
-                      Database-per-Service microservices architecture. It
-                      automates state workflows using Camunda BPM and
-                      coordinates service triggers via ActiveMQ JMS event
-                      queues.
-                    </p>
-                    <ul
-                      class="list-unstyled mb-4 text-muted"
-                      style="font-size: 0.9rem; line-height: 1.8"
-                    >
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>Workflow Automation:</strong> Employs Camunda 7
-                        engine for process state routing and validation.
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>Async Communication:</strong> Dispatches events
-                        through an embedded ActiveMQ JMS queue broker.
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>Data Isolation:</strong> Maintains discrete
-                        private MySQL databases for order, payment, kitchen, and
-                        delivery.
-                      </li>
-                    </ul>
-                    <div class="mb-4 d-flex flex-wrap gap-2">
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >Spring Boot</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >Camunda BPM</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >ActiveMQ JMS</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >MySQL</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >React</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >Vite</span
-                      >
-                    </div>
-                    <div class="d-flex gap-2">
-                      <a
-                        href="https://github.com/MANOJ7263/OnlineFood"
-                        target="_blank"
-                        class="btn btn-outline-dark btn-sm px-3 py-2"
-                        ><i class="fab fa-github me-1"></i> GitHub Repository</a
-                      >
-                      <button
-                        class="btn btn-primary btn-sm px-3 py-2 open-project-btn"
-                        data-project-url="projects/onlinefood.html"
-                        data-project-title="Online Food Order Processing System"
-                      >
-                        <i class="fas fa-play me-1"></i> Live Demo
-                      </button>
-                    </div>
-                  </div>
-                  <div class="col-xl-5">
-                    <div
-                      class="portfolio-img"
-                      style="
-                        border-radius: 8px;
-                        overflow: hidden;
-                        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-                      "
-                    >
-                      <div class="portfolio-img-inner">
-                        <img
-                          src="img/onlinefood.png"
-                          class="img-fluid w-100"
-                          alt="Online Food Order System"
-                          style="transition: transform 0.3s"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Project 2: NeuroFleetX -->
-              <div
-                class="portfolio-item py-5 border-bottom wow fadeInUp"
-                data-wow-delay="0.3s"
-                data-project-url="projects/neurofleetx.html"
-                data-project-title="NeuroFleetX - AI Urban Fleet & Traffic Intelligence"
-              >
-                <div class="row g-4 align-items-center">
-                  <div class="col-xl-7">
-                    <span
-                      class="text-primary font-weight-bold text-uppercase"
-                      style="font-size: 0.85rem; letter-spacing: 1px"
-                      >AI-Powered Dashboard</span
-                    >
-                    <h3
-                      class="display-6 mb-3"
-                      style="
-                        font-size: 1.8rem;
-                        font-weight: 700;
-                        color: #16243d;
-                      "
-                    >
-                      NeuroFleetX: AI Urban Fleet & Traffic Intelligence
-                    </h3>
-                    <p
-                      class="text-muted mb-3"
-                      style="font-size: 0.95rem; line-height: 1.6"
-                    >
-                      An intelligent fleet routing and traffic event dashboard
-                      that visualizes mock delivery trucks and congested city
-                      routes. Designed during an Infosys Virtual Internship to
-                      demonstrate routing optimizations.
-                    </p>
-                    <ul
-                      class="list-unstyled mb-4 text-muted"
-                      style="font-size: 0.9rem; line-height: 1.8"
-                    >
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>Real-Time Map:</strong> Visualizes delivery
-                        truck routes and congested areas using Leaflet.js maps.
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>AI Incident Routing:</strong> Implements
-                        simulation rules to automatically recalculate route
-                        nodes upon traffic accidents.
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>REST Controller Backend:</strong> Java
-                        endpoints that provide current coordinates, speeds, and
-                        dispatch details.
-                      </li>
-                    </ul>
-                    <div class="mb-4 d-flex flex-wrap gap-2">
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >Spring Boot</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >React</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >Leaflet.js</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >Java</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >REST APIs</span
-                      >
-                    </div>
-                    <div class="d-flex gap-2">
-                      <a
-                        href="https://github.com/MANOJ7263/NeuroFleetX-AI-Powered-Urban-Fleet-and-Traffic-Intelligence"
-                        target="_blank"
-                        class="btn btn-outline-dark btn-sm px-3 py-2"
-                        ><i class="fab fa-github me-1"></i> GitHub Repository</a
-                      >
-                      <button
-                        class="btn btn-primary btn-sm px-3 py-2 open-project-btn"
-                        data-project-url="projects/neurofleetx.html"
-                        data-project-title="NeuroFleetX - AI Urban Fleet & Traffic Intelligence"
-                      >
-                        <i class="fas fa-play me-1"></i> Live Demo
-                      </button>
-                    </div>
-                  </div>
-                  <div class="col-xl-5">
-                    <div
-                      class="portfolio-img"
-                      style="
-                        border-radius: 8px;
-                        overflow: hidden;
-                        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-                      "
-                    >
-                      <div class="portfolio-img-inner">
-                        <img
-                          src="img/neurofleetx.png"
-                          class="img-fluid w-100"
-                          alt="NeuroFleetX"
-                          style="transition: transform 0.3s"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Project 3: Simple Java Billing Console -->
-              <div
-                class="portfolio-item py-5 border-bottom wow fadeInUp"
-                data-wow-delay="0.5s"
-                data-project-url="projects/simple-java-billing-console.html"
-                data-project-title="Simple Java Billing Console"
-              >
-                <div class="row g-4 align-items-center">
-                  <div class="col-xl-7">
-                    <span
-                      class="text-primary font-weight-bold text-uppercase"
-                      style="font-size: 0.85rem; letter-spacing: 1px"
-                      >Java CLI Application</span
-                    >
-                    <h3
-                      class="display-6 mb-3"
-                      style="
-                        font-size: 1.8rem;
-                        font-weight: 700;
-                        color: #16243d;
-                      "
-                    >
-                      Simple Java Billing Console
-                    </h3>
-                    <p
-                      class="text-muted mb-3"
-                      style="font-size: 0.95rem; line-height: 1.6"
-                    >
-                      A terminal-based automated checkout and billing register
-                      application. Integrates standard Java console flows
-                      directly with a relational database using JDBC for
-                      transaction CRUD logs.
-                    </p>
-                    <ul
-                      class="list-unstyled mb-4 text-muted"
-                      style="font-size: 0.9rem; line-height: 1.8"
-                    >
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>Console Interface:</strong> User-friendly CLI
-                        layout for product searches, listings, and adding items
-                        to cart.
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>Database Persistence:</strong> Employs JDBC
-                        transactions to query MySQL schemas and update stocks
-                        upon purchase.
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>Receipt Compiler:</strong> Generates structured
-                        transaction invoices, saving receipts directly to text
-                        files.
-                      </li>
-                    </ul>
-                    <div class="mb-4 d-flex flex-wrap gap-2">
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >Core Java</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >JDBC</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >MySQL</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >SQL</span
-                      >
-                    </div>
-                    <div class="d-flex gap-2">
-                      <a
-                        href="https://github.com/MANOJ7263/simple-java-billing-console"
-                        target="_blank"
-                        class="btn btn-outline-dark btn-sm px-3 py-2"
-                        ><i class="fab fa-github me-1"></i> GitHub Repository</a
-                      >
-                      <button
-                        class="btn btn-primary btn-sm px-3 py-2 open-project-btn"
-                        data-project-url="projects/simple-java-billing-console.html"
-                        data-project-title="Simple Java Billing Console"
-                      >
-                        <i class="fas fa-play me-1"></i> Live Demo
-                      </button>
-                    </div>
-                  </div>
-                  <div class="col-xl-5">
-                    <div
-                      class="portfolio-img"
-                      style="
-                        border-radius: 8px;
-                        overflow: hidden;
-                        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-                      "
-                    >
-                      <div class="portfolio-img-inner">
-                        <img
-                          src="img/simple-java-billing-console.png"
-                          class="img-fluid w-100"
-                          alt="Java Billing Console"
-                          style="transition: transform 0.3s"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Project 4: Desktop Student Management System -->
-              <div
-                class="portfolio-item py-5 border-bottom wow fadeInUp"
-                data-wow-delay="0.6s"
-                data-project-url="projects/desktop-student-management-system.html"
-                data-project-title="Desktop Student Management System"
-              >
-                <div class="row g-4 align-items-center">
-                  <div class="col-xl-7">
-                    <span
-                      class="text-primary font-weight-bold text-uppercase"
-                      style="font-size: 0.85rem; letter-spacing: 1px"
-                      >Java Desktop GUI Application</span
-                    >
-                    <h3
-                      class="display-6 mb-3"
-                      style="
-                        font-size: 1.8rem;
-                        font-weight: 700;
-                        color: #16243d;
-                      "
-                    >
-                      Desktop Student Management System
-                    </h3>
-                    <p
-                      class="text-muted mb-3"
-                      style="font-size: 0.95rem; line-height: 1.6"
-                    >
-                      A windowed database-driven student registration manager.
-                      Built with Java Swing GUI components and connects directly
-                      to a MySQL database using JDBC, supporting full admin CRUD
-                      operations.
-                    </p>
-                    <ul
-                      class="list-unstyled mb-4 text-muted"
-                      style="font-size: 0.9rem; line-height: 1.8"
-                    >
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>Swing GUI Layout:</strong> Designed with clean
-                        desktop frame components (JFrame, JPanel, JTable)
-                        simulating standard client application UI.
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>Admin CRUD Control:</strong> Allows system
-                        administrators to add, update, delete, and filter
-                        student records.
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>JDBC SQL Queries:</strong> Executes relational
-                        query updates to synchronize actions instantly with a
-                        backend MySQL database.
-                      </li>
-                    </ul>
-                    <div class="mb-4 d-flex flex-wrap gap-2">
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >Java Swing</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >JDBC</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >MySQL</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >SQL</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >Maven</span
-                      >
-                    </div>
-                    <div class="d-flex gap-2">
-                      <a
-                        href="https://github.com/MANOJ7263/desktopStudentmanagmentSystem_1"
-                        target="_blank"
-                        class="btn btn-outline-dark btn-sm px-3 py-2"
-                        ><i class="fab fa-github me-1"></i> GitHub Repository</a
-                      >
-                      <button
-                        class="btn btn-primary btn-sm px-3 py-2 open-project-btn"
-                        data-project-url="projects/desktop-student-management-system.html"
-                        data-project-title="Desktop Student Management System"
-                      >
-                        <i class="fas fa-play me-1"></i> Live Demo
-                      </button>
-                    </div>
-                  </div>
-                  <div class="col-xl-5">
-                    <div
-                      class="portfolio-img"
-                      style="
-                        border-radius: 8px;
-                        overflow: hidden;
-                        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-                      "
-                    >
-                      <div class="portfolio-img-inner">
-                        <img
-                          src="img/student_management.png"
-                          class="img-fluid w-100"
-                          alt="Student Management System"
-                          style="transition: transform 0.3s"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Project 5: Mr. Fabricator (PipeFab 3D) -->
-              <div
-                class="portfolio-item py-5 border-bottom wow fadeInUp"
-                data-wow-delay="0.65s"
-                data-project-url="projects/mr-fabricator.html"
-                data-project-title="Mr. Fabricator (PipeFab 3D)"
-              >
-                <div class="row g-4 align-items-center">
-                  <div class="col-xl-7">
-                    <span
-                      class="text-primary font-weight-bold text-uppercase"
-                      style="font-size: 0.85rem; letter-spacing: 1px"
-                      >3D CAD &amp; Mobile Engineering App</span
-                    >
-                    <h3
-                      class="display-6 mb-3"
-                      style="
-                        font-size: 1.8rem;
-                        font-weight: 700;
-                        color: #16243d;
-                      "
-                    >
-                      Mr. Fabricator (PipeFab 3D)
-                    </h3>
-                    <p
-                      class="text-muted mb-3"
-                      style="font-size: 0.95rem; line-height: 1.6"
-                    >
-                      An interactive 3D pipe design and industrial fitting
-                      fabrication app built with React Native, Expo, TypeScript,
-                      and Three.js. Enables real-time 3D visualization and ASME
-                      B16.9 / B16.5 dimensional engineering calculations.
-                    </p>
-                    <ul
-                      class="list-unstyled mb-4 text-muted"
-                      style="font-size: 0.9rem; line-height: 1.8"
-                    >
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>Interactive 3D Viewport:</strong> Real-time
-                        WebGL / Three.js rendering for straight pipes, 90°/45°
-                        elbows, tees, reducers, and bolted flanges.
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>ASME Dimensional Standards:</strong> Built-in
-                        NPS &amp; Schedule presets (SCH 10–160) with
-                        center-to-face and flange specifications.
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>Engineering Calculator:</strong> Live
-                        computation of inside diameter, wall cross-section,
-                        material volume, and weight across 6 alloy/polymer
-                        grades.
-                      </li>
-                    </ul>
-                    <div class="mb-4 d-flex flex-wrap gap-2">
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >React Native</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >Expo</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >TypeScript</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >Three.js</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >Zustand</span
-                      >
-                    </div>
-                    <div class="d-flex gap-2">
-                      <a
-                        href="https://github.com/MANOJ7263/Mr.Fabricator-.git"
-                        target="_blank"
-                        class="btn btn-outline-dark btn-sm px-3 py-2"
-                        ><i class="fab fa-github me-1"></i> GitHub Repository</a
-                      >
-                      <button
-                        class="btn btn-primary btn-sm px-3 py-2 open-project-btn"
-                        data-project-url="projects/mr-fabricator.html"
-                        data-project-title="Mr. Fabricator (PipeFab 3D)"
-                      >
-                        <i class="fas fa-play me-1"></i> Live Demo
-                      </button>
-                    </div>
-                  </div>
-                  <div class="col-xl-5">
-                    <div
-                      class="portfolio-img"
-                      style="
-                        border-radius: 8px;
-                        overflow: hidden;
-                        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-                      "
-                    >
-                      <div class="portfolio-img-inner">
-                        <img
-                          src="img/mr-fabricator.jpg"
-                          class="img-fluid w-100"
-                          alt="Mr. Fabricator PipeFab 3D"
-                          style="transition: transform 0.3s"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Project 6: Simple Online Book Store -->
-              <div
-                class="portfolio-item py-5 wow fadeInUp"
-                data-wow-delay="0.7s"
-                data-project-url="projects/simple-online-book-store/index.html"
-                data-project-title="Simple Online Book Store"
-              >
-                <div class="row g-4 align-items-center">
-                  <div class="col-xl-7">
-                    <span
-                      class="text-primary font-weight-bold text-uppercase"
-                      style="font-size: 0.85rem; letter-spacing: 1px"
-                      >Frontend Web Application</span
-                    >
-                    <h3
-                      class="display-6 mb-3"
-                      style="
-                        font-size: 1.8rem;
-                        font-weight: 700;
-                        color: #16243d;
-                      "
-                    >
-                      Simple Online Book Store
-                    </h3>
-                    <p
-                      class="text-muted mb-3"
-                      style="font-size: 0.95rem; line-height: 1.6"
-                    >
-                      A modern, lightweight frontend web bookstore client
-                      featuring a dynamic catalogue of books, client-side cart
-                      logic, and responsive client layout.
-                    </p>
-                    <ul
-                      class="list-unstyled mb-4 text-muted"
-                      style="font-size: 0.9rem; line-height: 1.8"
-                    >
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>Shopping Cart Operations:</strong> Client-side
-                        checkout flow (add, remove, change quantities, subtotal
-                        calculation).
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>Text Search & Filter:</strong> Instantly
-                        narrows down books by title or genre using JavaScript
-                        filters.
-                      </li>
-                      <li>
-                        <i class="fas fa-check-circle text-primary me-2"></i
-                        ><strong>Responsive Grid Layout:</strong> Styled with
-                        CSS to provide a clean browsing experience on both
-                        desktop and mobile.
-                      </li>
-                    </ul>
-                    <div class="mb-4 d-flex flex-wrap gap-2">
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >HTML5</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >CSS3</span
-                      >
-                      <span class="badge bg-secondary text-white py-1 px-2"
-                        >JavaScript</span
-                      >
-                    </div>
-                    <div class="d-flex gap-2">
-                      <a
-                        href="https://github.com/MANOJ7263/simple-online-book-store.git"
-                        target="_blank"
-                        class="btn btn-outline-dark btn-sm px-3 py-2"
-                        ><i class="fab fa-github me-1"></i> GitHub Repository</a
-                      >
-                      <button
-                        class="btn btn-primary btn-sm px-3 py-2 open-project-btn"
-                        data-project-url="projects/simple-online-book-store/index.html"
-                        data-project-title="Simple Online Book Store"
-                      >
-                        <i class="fas fa-play me-1"></i> Live Demo
-                      </button>
-                    </div>
-                  </div>
-                  <div class="col-xl-5">
-                    <div
-                      class="portfolio-img"
-                      style="
-                        border-radius: 8px;
-                        overflow: hidden;
-                        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-                      "
-                    >
-                      <div class="portfolio-img-inner">
-                        <img
-                          src="img/simple-online-book-store.png"
-                          class="img-fluid w-100"
-                          alt="Online Book Store"
-                          style="transition: transform 0.3s"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Portfolio End -->
-
-    <!-- Blog Start -->
-    <!-- <div class="container-fluid" id="pigraBlog">
-            <div class="container">
-                <div class="row g-0">
-                    <div class="col-lg-3">
-                        <div class="blog-header h-100 bg-dark pt-6 pe-6 pb-6">
-                            <div class="text-start d-flex flex-column justify-content-center wow fadeInUp" data-wow-delay="0.1s">
-                                <p class="text-white sub-title">Blog</p>
-                                <h1 class="display-6 text-white mb-0">Recent Posts</h1>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-9">
-                        <div class="blog-content h-100 pt-6 ps-6 pb-6">
-                            <div class="row g-4">
-                                <div class="col-xl-6">
-                                    <div class="blog-item wow fadeInUp" data-wow-delay="0.1s">
-                                        <div class="row g-4">
-                                            <div class="col-4">
-                                                <div class="blog-item-img bg-dark h-100">
-                                                    <a href="#">
-                                                        <img src="img/blog-1.jpg" class="img-fluid w-100 h-100" style="object-fit: cover;" alt="Image">
-                                                    </a>
-                                                </div>
-                                            </div>
-                                            <div class="col-8">
-                                                <div class="h-100">
-                                                    <p class="text-body mb-3"><i class="fa fa-calendar-alt me-2"></i> November 12, 2024</p>
-                                                    <a href="#" class="d-inline-block h4 mb-4">Secrets of the Mobile Application</a>
-                                                    <div class="py-2 px-3 bg-light d-flex justify-content-between">
-                                                        <p class="mb-0 text-body">By <a href="#" class="h6">Bernard</a></p>
-                                                        <p class="mb-0 text-body">In <a href="#" class="h6">Design</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-6">
-                                    <div class="blog-item wow fadeInUp" data-wow-delay="0.3s">
-                                        <div class="row g-4">
-                                            <div class="col-4">
-                                                <div class="blog-item-img bg-dark h-100">
-                                                    <a href="#">
-                                                        <img src="img/blog-2.jpg" class="img-fluid w-100 h-100" style="object-fit: cover;" alt="Image">
-                                                    </a>
-                                                </div>
-                                            </div>
-                                            <div class="col-8">
-                                                <div class="h-100">
-                                                    <p class="text-body mb-3"><i class="fa fa-calendar-alt me-2"></i> November 18, 2024</p>
-                                                    <a href="#" class="d-inline-block h4 mb-4">How to Create Quality Figma Design</a>
-                                                    <div class="py-2 px-3 bg-light d-flex justify-content-between">
-                                                        <p class="mb-0 text-body">By <a href="#" class="h6">Walker</a></p>
-                                                        <p class="mb-0 text-body">In <a href="#" class="h6">Media</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-6">
-                                    <div class="blog-item wow fadeInUp" data-wow-delay="0.5s">
-                                        <div class="row g-4">
-                                            <div class="col-4">
-                                                <div class="blog-item-img bg-dark h-100">
-                                                    <a href="#">
-                                                        <img src="img/blog-3.jpg" class="img-fluid w-100 h-100" style="object-fit: cover;" alt="Image">
-                                                    </a>
-                                                </div>
-                                            </div>
-                                            <div class="col-8">
-                                                <div class="h-100">
-                                                    <p class="text-body mb-3"><i class="fa fa-calendar-alt me-2"></i> November 23, 2025</p>
-                                                    <a href="#" class="d-inline-block h4 mb-4">Tutorials for Learning Development</a>
-                                                    <div class="py-2 px-3 bg-light d-flex justify-content-between">
-                                                        <p class="mb-0 text-body">By <a href="#" class="h6">Jacob</a></p>
-                                                        <p class="mb-0 text-body">In <a href="#" class="h6">Lifestyle</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-6">
-                                    <div class="blog-item wow fadeInUp" data-wow-delay="0.7s">
-                                        <div class="row g-4">
-                                            <div class="col-4">
-                                                <div class="blog-item-img bg-dark h-100">
-                                                    <a href="#">
-                                                        <img src="img/blog-4.jpg" class="img-fluid w-100 h-100" style="object-fit: cover;" alt="Image">
-                                                    </a>
-                                                </div>
-                                            </div>
-                                            <div class="col-8">
-                                                <div class="h-100">
-                                                    <p class="text-body mb-3"><i class="fa fa-calendar-alt me-2"></i> November 26, 2025</p>
-                                                    <a href="#" class="d-inline-block h4 mb-4">Tutorials for Learning Development</a>
-                                                    <div class="py-2 px-3 bg-light d-flex justify-content-between">
-                                                        <p class="mb-0 text-body">By <a href="#" class="h6">Perkel</a></p>
-                                                        <p class="mb-0 text-body">In <a href="#" class="h6">Design</a></p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-12 wow fadeInUp" data-wow-delay="0.9s">
-                                    <div class="blog-btn d-flex justify-content-center">
-                                        <p class="mb-0 me-2">For More Works Visit</p>
-                                        <a href="#" class="btn d-inline-block p-0">Our Blog</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div> -->
-    <!-- Blog End -->
-
-    <!-- Testimonial Start -->
-    <!-- <div class="container-fluid">
-            <div class="container">
-                <div class="row g-0">
-                    <div class="col-lg-3">
-                        <div class="testimonial-header h-100 bg-dark pt-6 pe-6 pb-6">
-                            <div class="text-start d-flex flex-column justify-content-center wow fadeInUp" data-wow-delay="0.1s">
-                                <p class="text-white sub-title">Testimonial</p>
-                                <h1 class="display-6 text-white mb-0">What People Say</h1>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-9">
-                        <div class="testimonial-content h-100 pt-6 ps-6 pb-6">
-                            <div class="testimonial-carousel owl-carousel bg-light wow fadeInUp" data-wow-delay="0.1s">
-                                <div class="testimonial-item" data-dot="<img class='img-fluid' src='img/testimonial-img-1.jpg' alt=''>">
-                                    <div class="row gy-4 gx-2 mb-4">
-                                        <div class="col-sm-6">
-                                            <div class="d-flex justify-content-sm-end">
-                                                <div class="testimonial-inner-img border border-primary border-3 me-4" style="width: 100px; height: 100px;">
-                                                    <img src="img/testimonial-img-1.jpg" class="img-fluid" style="object-fit: cover;" alt="">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div>
-                                                <h5 class="mb-2">John Abraham</h5>
-                                                <p class="mb-0">New York, USA</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="text-sm-center">
-                                        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Asperiores nemo facilis tempora esse explicabo sed! Dignissimos quia ullam pariatur blanditiis sed voluptatum. Totam aut quidem laudantium tempora. Minima, saepe earum!
-                                        </p>
-                                        <div class="d-flex justify-content-sm-center">
-                                            <i class="fas fa-star text-primary"></i>
-                                            <i class="fas fa-star text-primary"></i>
-                                            <i class="fas fa-star text-primary"></i>
-                                            <i class="fas fa-star text-primary"></i>
-                                            <i class="fas fa-star text-primary"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="testimonial-item" data-dot="<img class='img-fluid' src='img/testimonial-img-2.jpg' alt=''>">
-                                    <div class="row gy-4 gx-2 mb-4">
-                                        <div class="col-sm-6">
-                                            <div class="d-flex justify-content-sm-end">
-                                                <div class="testimonial-inner-img border border-primary border-3 me-4" style="width: 100px; height: 100px;">
-                                                    <img src="img/testimonial-img-2.jpg" class="img-fluid" style="object-fit: cover;" alt="">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div>
-                                                <h5 class="mb-2">John Abraham</h5>
-                                                <p class="mb-0">New York, USA</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="text-sm-center">
-                                        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Asperiores nemo facilis tempora esse explicabo sed! Dignissimos quia ullam pariatur blanditiis sed voluptatum. Totam aut quidem laudantium tempora. Minima, saepe earum!
-                                        </p>
-                                        <div class="d-flex justify-content-sm-center">
-                                            <i class="fas fa-star text-primary"></i>
-                                            <i class="fas fa-star text-primary"></i>
-                                            <i class="fas fa-star text-primary"></i>
-                                            <i class="fas fa-star text-primary"></i>
-                                            <i class="fas fa-star text-primary"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="testimonial-item" data-dot="<img class='img-fluid' src='img/testimonial-img-3.jpg' alt=''>">
-                                    <div class="row gy-4 gx-2 mb-4">
-                                        <div class="col-sm-6">
-                                            <div class="d-flex justify-content-sm-end">
-                                                <div class="testimonial-inner-img border border-primary border-3 me-4" style="width: 100px; height: 100px;">
-                                                    <img src="img/testimonial-img-3.jpg" class="img-fluid" style="object-fit: cover;" alt="">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div>
-                                                <h5 class="mb-2">John Abraham</h5>
-                                                <p class="mb-0">New York, USA</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="text-sm-center">
-                                        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Asperiores nemo facilis tempora esse explicabo sed! Dignissimos quia ullam pariatur blanditiis sed voluptatum. Totam aut quidem laudantium tempora. Minima, saepe earum!
-                                        </p>
-                                        <div class="d-flex justify-content-sm-center">
-                                            <i class="fas fa-star text-primary"></i>
-                                            <i class="fas fa-star text-primary"></i>
-                                            <i class="fas fa-star text-primary"></i>
-                                            <i class="fas fa-star text-primary"></i>
-                                            <i class="fas fa-star text-primary"></i>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div> -->
-    <!-- Testimonial End -->
-
-    <!-- Contact Start -->
-    <div class="container-fluid" id="pigraContact">
-      <div class="container">
-        <div class="row g-0">
-          <div class="col-lg-3">
-            <div class="contact-header h-100 bg-dark pt-6 pe-6 pb-6">
-              <div
-                class="text-start d-flex flex-column justify-content-center wow fadeInUp"
-                data-wow-delay="0.1s"
-              >
-                <p class="text-white sub-title">Contact Me</p>
-                <h1
-                  class="display-6 text-white mb-0"
-                  style="font-size: 1.8rem; line-height: 1.3"
-                >
-                  Open to Java Developer Opportunities
-                </h1>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-9">
-            <div class="contact-content h-100 pt-6 ps-6 pb-6">
-              <div class="bg-light p-4">
-                <div class="row g-5">
-                  <div class="col-xl-5 wow fadeInUp" data-wow-delay="0.1s">
-                    <div class="d-flex mb-4">
-                      <div class="btn-xl-square bg-primary text-white me-3">
-                        <i class="fas fa-map-marker-alt"></i>
-                      </div>
-                      <div>
-                        <h4>Address</h4>
-                        <p class="mb-0">Coimbatore, Tamil Nadu, India</p>
-                      </div>
-                    </div>
-                    <div class="d-flex mb-4">
-                      <div class="btn-xl-square bg-primary text-white me-3">
-                        <i class="fas fa-envelope"></i>
-                      </div>
-                      <div>
-                        <h4>Mail Me</h4>
-                        <p class="mb-0">
-                          <a href="mailto:manojraja7263@gmail.com"
-                            >manojraja7263@gmail.com</a
-                          >
-                        </p>
-                      </div>
-                    </div>
-                    <div class="d-flex mb-4">
-                      <div class="btn-xl-square bg-primary text-white me-3">
-                        <i class="fab fa-linkedin-in"></i>
-                      </div>
-                      <div>
-                        <h4>LinkedIn</h4>
-                        <p class="mb-0">
-                          <a
-                            href="https://www.linkedin.com/in/manoj-r-103b6b242/"
-                            target="_blank"
-                            >Manoj R</a
-                          >
-                        </p>
-                      </div>
-                    </div>
-                    <div class="d-flex">
-                      <div class="btn-xl-square bg-primary text-white me-3">
-                        <i class="fab fa-github"></i>
-                      </div>
-                      <div>
-                        <h4>GitHub</h4>
-                        <p class="mb-0">
-                          <a href="https://github.com/MANOJ7263" target="_blank"
-                            >MANOJ7263</a
-                          >
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Contact Form Starts -->
-                  <form action="https://formspree.io/f/myzjqplr" method="POST">
-                    <!-- Hidden Anti-spam and Config Inputs -->
-                    <input type="hidden" name="_captcha" value="false" />
-                    <input type="hidden" name="_template" value="table" />
                     <input
-                      type="hidden"
-                      name="_next"
-                      value="https://yourdomain.com/thank-you.html"
+                      type="text"
+                      class="form-control glass-input"
+                      name="name"
+                      id="name"
+                      placeholder="Recruiter / Hiring Manager"
+                      required
                     />
-
-                    <div class="row g-3">
-                      <div class="col-lg-12 col-xl-6">
-                        <div class="form-floating">
-                          <input
-                            type="text"
-                            class="form-control border-0"
-                            name="name"
-                            id="name"
-                            placeholder="Your Name"
-                            required
-                          />
-                          <label for="name">Your Name</label>
-                        </div>
-                      </div>
-                      <div class="col-lg-12 col-xl-6">
-                        <div class="form-floating">
-                          <input
-                            type="email"
-                            class="form-control border-0"
-                            name="email"
-                            id="email"
-                            placeholder="Your Email"
-                            required
-                          />
-                          <label for="email">Your Email</label>
-                        </div>
-                      </div>
-                      <div class="col-lg-12 col-xl-6">
-                        <div class="form-floating">
-                          <input
-                            type="tel"
-                            class="form-control border-0"
-                            name="phone"
-                            id="phone"
-                            placeholder="Phone"
-                          />
-                          <label for="phone">Your Phone</label>
-                        </div>
-                      </div>
-                      <div class="col-lg-12 col-xl-6">
-                        <div class="form-floating">
-                          <input
-                            type="text"
-                            class="form-control border-0"
-                            name="project"
-                            id="project"
-                            placeholder="Project"
-                          />
-                          <label for="project">Your Project</label>
-                        </div>
-                      </div>
-                      <div class="col-12">
-                        <div class="form-floating">
-                          <input
-                            type="text"
-                            class="form-control border-0"
-                            name="subject"
-                            id="subject"
-                            placeholder="Subject"
-                          />
-                          <label for="subject">Subject</label>
-                        </div>
-                      </div>
-                      <div class="col-12">
-                        <div class="form-floating">
-                          <textarea
-                            class="form-control border-0"
-                            name="message"
-                            id="message"
-                            placeholder="Leave a message here"
-                            style="height: 120px"
-                            required
-                          ></textarea>
-                          <label for="message">Message</label>
-                        </div>
-                      </div>
-                      <div class="col-12">
-                        <button
-                          class="btn btn-primary w-100 py-3"
-                          type="submit"
-                        >
-                          Send Message
-                        </button>
-                      </div>
-                    </div>
-                  </form>
-
-                  <!-- Google Map Embed -->
-                  <div class="col-12 wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="rounded">
-                      <iframe
-                        class="rounded w-100"
-                        style="height: 400px"
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3913.5973024252554!2d76.990247!3d10.870637!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8592b1f122e67%3A0x295a56f3bbf5f801!2sOtthakkalmandapam%2C%20Coimbatore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1694260123456!5m2!1sen!2sin"
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
-                      >
-                      </iframe>
-                    </div>
                   </div>
-                  <!-- Google Map End -->
+                  <div class="col-md-6">
+                    <label class="form-label small text-white-50" for="email"
+                      >Your Email</label
+                    >
+                    <input
+                      type="email"
+                      class="form-control glass-input"
+                      name="email"
+                      id="email"
+                      placeholder="name@company.com"
+                      required
+                    />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small text-white-50" for="subject"
+                      >Subject</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control glass-input"
+                      name="subject"
+                      id="subject"
+                      placeholder="Java Developer Role / Project Inquiry"
+                    />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small text-white-50" for="message"
+                      >Message</label
+                    >
+                    <textarea
+                      class="form-control glass-input"
+                      name="message"
+                      id="message"
+                      rows="5"
+                      placeholder="Tell me about the opportunity or role..."
+                      required
+                    ></textarea>
+                  </div>
+                  <div class="col-12 pt-2">
+                    <button class="btn btn-gradient w-100 py-3" type="submit">
+                      <i class="fas fa-paper-plane me-2"></i> Send Message
+                    </button>
+                  </div>
                 </div>
-              </div>
+              </form>
             </div>
           </div>
         </div>
       </div>
-    </div>
-    <!-- Contact End -->
+    </section>
 
-    <!-- Footer Start -->
-    <!-- <div class="container-fluid footer bg-dark border-bottom-0">
-            <div class="container wow fadeIn" data-wow-delay="0.1s">
-                <div class="row g-0">
-                    <div class="col-12">
-                       <div class="footer-content h-100 pt-6 ps-6 pb-6">
-                            <div class="row g-4 align-items-center">
-                                <div class="col-12 text-center">
-                                    <div class="d-flex justify-content-center">
-                                        <a class="btn btn-light btn-md-square me-3" href=""><i class="fab fa-facebook-f"></i></a>
-                                        <a class="btn btn-light btn-md-square me-3" href=""><i class="fab fa-twitter"></i></a>
-                                        <a class="btn btn-light btn-md-square me-3" href=""><i class="fab fa-instagram"></i></a>
-                                        <a class="btn btn-light btn-md-square me-0" href=""><i class="fab fa-linkedin-in"></i></a>
-                                    </div>
-                                </div>
-                                <div class="col-12 text-center">
-                                    <span class="text-body"><a href="#" class="border-bottom text-white"><i class="fas fa-copyright text-body me-2"></i>Your Site Name</a>, All right reserved.</span>
-                                </div>
-                                <div class="col-12 text-center text-body"> -->
-    <!--/*** This template is free as long as you keep the below author’s credit link/attribution link/backlink. ***/-->
-    <!--/*** If you'd like to use the template without the below author’s credit link/attribution link/backlink, ***/-->
-    <!--/*** you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". ***/-->
-    <!-- Designed By <a class="border-bottom text-white" href="https://htmlcodex.com">HTML Codex</a>
-                                </div>
-                            </div>
-                       </div>        
-                    </div>
-                </div>
-            </div>
-        </div> -->
-    <!-- Footer End -->
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div
+          class="d-flex flex-wrap justify-content-between align-items-center gap-3"
+        >
+          <div class="small">
+            &copy; 2026 <strong class="text-white">Manoj R</strong> &mdash; Java
+            Full-Stack Developer
+          </div>
+          <div class="d-flex gap-3 small">
+            <a href="#home" class="text-decoration-none">Home</a>
+            <a href="#projects" class="text-decoration-none">Projects</a>
+            <a
+              href="Manoj_R_Resume.pdf"
+              download="Manoj_R_Resume.pdf"
+              class="text-decoration-none"
+              >Resume</a
+            >
+            <a
+              href="https://github.com/MANOJ7263"
+              target="_blank"
+              class="text-decoration-none"
+              >GitHub</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
 
     <!-- Project Iframe Viewer Modal -->
     <div class="project-modal" id="projectModal">
@@ -1924,12 +1309,16 @@
             <a
               href="#"
               target="_blank"
-              class="btn btn-outline-light btn-sm"
+              class="btn btn-glass btn-sm px-3"
               id="projectExternalLink"
             >
               <i class="fas fa-external-link-alt me-1"></i> Open in New Tab
             </a>
-            <button class="project-modal-close-btn" id="projectModalCloseBtn">
+            <button
+              class="project-modal-close-btn"
+              id="projectModalCloseBtn"
+              aria-label="Close Live Demo"
+            >
               <i class="fas fa-times"></i>
             </button>
           </div>
@@ -1941,7 +1330,7 @@
             id="projectModalIframe"
           ></iframe>
           <div class="project-modal-loader" id="projectModalLoader">
-            <div class="spinner-border text-primary" role="status">
+            <div class="spinner-border text-info" role="status">
               <span class="visually-hidden">Loading...</span>
             </div>
             <span>Loading Live Project...</span>
@@ -1951,21 +1340,17 @@
     </div>
 
     <!-- Back to Top -->
-    <a href="#" class="btn btn-primary btn-lg-square back-to-top"
+    <a
+      href="#home"
+      class="btn btn-gradient back-to-top"
+      aria-label="Back to top"
       ><i class="fa fa-arrow-up"></i
     ></a>
 
-    <!-- JavaScript Libraries -->
+    <!-- Scripts -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="lib/wow/wow.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/counterup/counterup.min.js"></script>
-    <script src="lib/lightbox/js/lightbox.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-
-    <!-- Template Javascript -->
     <script src="js/main.js"></script>
   </body>
 </html>

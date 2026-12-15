@@ -7,59 +7,89 @@
       if ($("#spinner").length > 0) {
         $("#spinner").removeClass("show");
       }
-    }, 1);
+    }, 100);
   };
-  spinner(0);
+  spinner();
 
-  // Initiate the wowjs
-  new WOW().init();
+  // Initiate wow.js scroll animations
+  if (typeof WOW === "function") {
+    new WOW().init();
+  }
 
-  // testimonial carousel
-  $(".testimonial-carousel").owlCarousel({
-    autoplay: true,
-    items: 1,
-    smartSpeed: 1500,
-    dots: true,
-    dotsData: true,
-    loop: true,
-    margin: 25,
-    nav: true,
-    navText: [
-      '<i class="bi bi-arrow-left"></i>',
-      '<i class="bi bi-arrow-right"></i>',
-    ],
-  });
+  // Back to top button & scroll-spy active nav link
+  var sectionIds = [
+    "home",
+    "about",
+    "skills",
+    "experience",
+    "projects",
+    "education",
+    "contact",
+  ];
 
-  // Facts counter
-  $('[data-toggle="counter-up"]').counterUp({
-    delay: 5,
-    time: 2000,
-  });
+  $(window).on("scroll", function () {
+    var scrollTop = $(this).scrollTop();
 
-  // Back to top button
-  $(window).scroll(function () {
-    if ($(this).scrollTop() > 300) {
-      $(".back-to-top").fadeIn("slow");
+    if (scrollTop > 300) {
+      $(".back-to-top").css("display", "flex").fadeIn("fast");
     } else {
-      $(".back-to-top").fadeOut("slow");
+      $(".back-to-top").fadeOut("fast");
+    }
+
+    var currentId = "home";
+    for (var i = 0; i < sectionIds.length; i++) {
+      var $sec = $("#" + sectionIds[i]);
+      if ($sec.length && scrollTop >= $sec.offset().top - 140) {
+        currentId = sectionIds[i];
+      }
+    }
+
+    $(".floating-nav .nav-link").removeClass("active");
+    $('.floating-nav .nav-link[href="#' + currentId + '"]').addClass("active");
+  });
+
+  $(".back-to-top").on("click", function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Auto-collapse mobile navbar after clicking a link
+  $(".floating-nav .nav-link").on("click", function () {
+    var $navCollapse = $("#mainNavbar");
+    if ($navCollapse.hasClass("show")) {
+      var bsCollapse = bootstrap.Collapse.getInstance($navCollapse[0]);
+      if (bsCollapse) {
+        bsCollapse.hide();
+      }
     }
   });
-  $(".back-to-top").click(function () {
-    $("html, body").animate({ scrollTop: 0 }, 1500, "easeInOutExpo");
-    return false;
-  });
 
-  // Project Iframe Viewer Modal Logic
+  // Project Filter Tabs
   $(document).ready(function () {
+    $(".filter-btn").on("click", function () {
+      var filter = $(this).data("filter");
+      $(".filter-btn").removeClass("active");
+      $(this).addClass("active");
+
+      $(".project-card-col").each(function () {
+        var category = $(this).data("category");
+        if (filter === "all" || category === filter) {
+          $(this).removeClass("is-hidden");
+        } else {
+          $(this).addClass("is-hidden");
+        }
+      });
+    });
+
+    // Project Iframe Viewer Modal Logic
     var $modal = $("#projectModal");
     var $iframe = $("#projectModalIframe");
     var $loader = $("#projectModalLoader");
     var $title = $("#projectModalTitle");
     var $externalLink = $("#projectExternalLink");
 
-    // Click handler for portfolio items or button
-    $(".open-project-btn, .portfolio-item").on("click", function (e) {
-      var $target = $(this).closest(".portfolio-item");
+    $(".open-project-btn, .project-card").on("click", function (e) {
+      var $card = $(this).closest(".project-card");
       if (
         $(e.target).closest("a").length &&
         !$(e.target).closest(".open-project-btn").length
@@ -68,10 +98,9 @@
       }
 
       var projectUrl =
-        $(this).attr("data-project-url") || $target.attr("data-project-url");
+        $(this).attr("data-project-url") || $card.attr("data-project-url");
       var projectTitle =
-        $(this).attr("data-project-title") ||
-        $target.attr("data-project-title");
+        $(this).attr("data-project-title") || $card.attr("data-project-title");
 
       if (projectUrl) {
         e.preventDefault();
@@ -87,30 +116,25 @@
       }
     });
 
-    // Iframe load handler to hide the loading spinner
     $iframe.on("load", function () {
       $loader.addClass("hidden");
     });
 
-    // Close modal function
     function closeModal() {
       $modal.removeClass("show");
       $("body").css("overflow", "");
       setTimeout(function () {
         $iframe.attr("src", "about:blank");
-      }, 400);
+      }, 350);
     }
 
-    // Close button click
     $("#projectModalCloseBtn").on("click", function (e) {
       e.preventDefault();
       closeModal();
     });
 
-    // Click overlay backdrop to close
     $("#projectModalOverlay").on("click", closeModal);
 
-    // Escape key to close
     $(document).on("keydown", function (e) {
       if (e.key === "Escape" && $modal.hasClass("show")) {
         closeModal();
