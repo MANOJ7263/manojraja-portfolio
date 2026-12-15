@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PipeFab 3D (Mr. Fabricator) — Interactive 3D CAD Simulator</title>
+    <title>PipeFab 3D (Mr. Fabricator) — M1–M4 Interactive CAD Simulator</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -25,6 +25,7 @@
         --accent-glow: rgba(0, 180, 255, 0.18);
         --success: #00e676;
         --warning: #ffb300;
+        --danger: #ff5252;
         --text-primary: #e6edf3;
         --text-secondary: #8b949e;
         --border: #30363d;
@@ -79,17 +80,17 @@
       .brand-title {
         font-size: 1rem;
         font-weight: 700;
-        letter-spacing: -0.01em;
       }
 
       .brand-sub {
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         color: var(--text-secondary);
       }
 
       .mode-tabs {
         display: flex;
-        gap: 8px;
+        flex-wrap: wrap;
+        gap: 6px;
         background: var(--bg-primary);
         padding: 4px;
         border-radius: 10px;
@@ -100,9 +101,9 @@
         background: transparent;
         border: none;
         color: var(--text-secondary);
-        padding: 7px 14px;
+        padding: 7px 12px;
         border-radius: 7px;
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         font-weight: 600;
         cursor: pointer;
         transition: all 0.2s;
@@ -120,7 +121,7 @@
         text-decoration: none;
         padding: 7px 13px;
         border-radius: 8px;
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         font-weight: 600;
         display: inline-flex;
         align-items: center;
@@ -136,15 +137,15 @@
       .workspace {
         flex: 1;
         display: grid;
-        grid-template-columns: 1.4fr 1fr;
+        grid-template-columns: 1.35fr 1fr;
         gap: 16px;
         padding: 16px 20px;
-        max-width: 1280px;
+        max-width: 1320px;
         width: 100%;
         margin: 0 auto;
       }
 
-      @media (max-width: 900px) {
+      @media (max-width: 920px) {
         .workspace {
           grid-template-columns: 1fr;
         }
@@ -158,7 +159,7 @@
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        min-height: 430px;
+        min-height: 450px;
         position: relative;
       }
 
@@ -170,12 +171,14 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
         pointer-events: none;
         z-index: 2;
       }
 
       .hud-pill {
-        background: rgba(22, 27, 34, 0.85);
+        background: rgba(22, 27, 34, 0.88);
         border: 1px solid var(--border);
         backdrop-filter: blur(6px);
         padding: 5px 11px;
@@ -198,7 +201,7 @@
         flex: 1;
         width: 100%;
         height: 100%;
-        min-height: 390px;
+        min-height: 400px;
         cursor: grab;
         position: relative;
       }
@@ -214,8 +217,9 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         color: var(--text-secondary);
+        gap: 8px;
       }
 
       /* Right Control Panel */
@@ -227,10 +231,12 @@
         display: flex;
         flex-direction: column;
         gap: 14px;
+        max-height: 600px;
+        overflow-y: auto;
       }
 
       .section-label {
-        font-size: 0.72rem;
+        font-size: 0.71rem;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         color: var(--accent);
@@ -238,7 +244,6 @@
         margin-bottom: 8px;
       }
 
-      /* Catalog pills */
       .catalog-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -251,7 +256,7 @@
         color: var(--text-secondary);
         border-radius: 9px;
         padding: 8px 6px;
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         font-weight: 600;
         cursor: pointer;
         text-align: center;
@@ -264,7 +269,6 @@
         color: var(--text-primary);
       }
 
-      /* Form Inputs */
       .input-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -278,7 +282,7 @@
       }
 
       .field label {
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         color: var(--text-secondary);
         font-weight: 500;
       }
@@ -289,8 +293,8 @@
         border: 1px solid var(--border);
         color: var(--text-primary);
         border-radius: 8px;
-        padding: 8px 10px;
-        font-size: 0.85rem;
+        padding: 7px 10px;
+        font-size: 0.82rem;
         font-family: "JetBrains Mono", monospace;
         outline: none;
       }
@@ -300,7 +304,6 @@
         border-color: var(--accent);
       }
 
-      /* Material swatches */
       .material-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -334,7 +337,6 @@
         flex-shrink: 0;
       }
 
-      /* Calculated Specs Card */
       .specs-box {
         background: var(--bg-primary);
         border: 1px solid var(--border);
@@ -349,7 +351,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         padding-bottom: 6px;
         border-bottom: 1px solid rgba(48, 54, 61, 0.5);
       }
@@ -377,31 +379,122 @@
         color: var(--success);
       }
 
+      /* Spool & Measure Tables */
+      .spool-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .spool-node {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 0.73rem;
+        color: var(--text-primary);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+
+      .spool-node.active {
+        border-color: var(--accent);
+        background: var(--accent-glow);
+      }
+
+      .subtab-bar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .subtab-btn {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        color: var(--text-secondary);
+        border-radius: 8px;
+        padding: 7px 6px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .subtab-btn.active {
+        background: var(--accent-glow);
+        border-color: var(--accent);
+        color: var(--text-primary);
+      }
+
+      .mini-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.74rem;
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      .mini-table th,
+      .mini-table td {
+        padding: 7px 6px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+      }
+
+      .mini-table th {
+        color: var(--text-secondary);
+        font-family: "Inter", sans-serif;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+      }
+
+      .status-pill {
+        border: none;
+        border-radius: 999px;
+        padding: 3px 8px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .status-PASSED {
+        background: rgba(0, 230, 118, 0.16);
+        color: var(--success);
+      }
+
+      .status-FIT_UP {
+        background: rgba(255, 179, 0, 0.18);
+        color: var(--warning);
+      }
+
+      .status-PENDING {
+        background: rgba(139, 148, 158, 0.18);
+        color: var(--text-secondary);
+      }
+
       .hidden {
         display: none !important;
       }
     </style>
   </head>
   <body>
-    <!-- Top App Bar -->
     <header class="app-bar">
       <div class="brand">
         <div class="brand-icon"><i class="fas fa-cubes"></i></div>
         <div>
           <div class="brand-title">PipeFab 3D (Mr. Fabricator)</div>
           <div class="brand-sub">
-            React Native &bull; Three.js &bull; ASME B16.9 / B16.5 CAD Simulator
+            Milestones 1–4 &bull; Pipe Designer, ASME Fittings, 3D Spool
+            Assembly &amp; Cut List / Weld Map
           </div>
         </div>
       </div>
 
       <div class="mode-tabs">
-        <button class="mode-tab active" data-mode="PIPE">
-          <i class="fas fa-ruler-combined me-1"></i> Pipe Workspace
-        </button>
-        <button class="mode-tab" data-mode="FITTING">
-          <i class="fas fa-cogs me-1"></i> Fitting Library
-        </button>
+        <button class="mode-tab active" data-mode="PIPE">M1 Model</button>
+        <button class="mode-tab" data-mode="FITTING">M2 Fittings</button>
+        <button class="mode-tab" data-mode="ASSEMBLE">M3 Assemble</button>
+        <button class="mode-tab" data-mode="MEASURE">M4 Measure</button>
       </div>
 
       <a
@@ -413,7 +506,6 @@
       </a>
     </header>
 
-    <!-- Main Interactive Area -->
     <main class="workspace">
       <!-- 3D Viewport -->
       <section class="viewport-card">
@@ -429,7 +521,7 @@
         <div id="viewportCanvasWrap"></div>
         <div class="viewport-footer">
           <span id="hudFormula"
-            >ID = OD − 2 × WT | ASME Dimensional Engine</span
+            >ID = OD − 2 × WT | Real-Time Geometry Engine</span
           >
           <button
             id="resetViewBtn"
@@ -448,12 +540,54 @@
         </div>
       </section>
 
-      <!-- Controls & Engineering Calculations -->
+      <!-- Controls Panel -->
       <aside class="panel-card">
-        <!-- Mode: Fitting Catalog -->
+        <!-- M1: Pipe Controls -->
+        <div id="pipeControls">
+          <div class="section-label">M1 — Pipe Dimensions (mm)</div>
+          <div class="input-grid">
+            <div class="field">
+              <label for="odInput">Outside Diameter (OD)</label>
+              <input
+                id="odInput"
+                type="number"
+                value="114.3"
+                min="15"
+                max="600"
+                step="0.1"
+              />
+            </div>
+            <div class="field">
+              <label for="wtInput">Wall Thickness (WT)</label>
+              <input
+                id="wtInput"
+                type="number"
+                value="6.02"
+                min="1"
+                max="50"
+                step="0.1"
+              />
+            </div>
+            <div class="field" style="grid-column: span 2">
+              <label for="lenInput">Pipe Length (mm)</label>
+              <input
+                id="lenInput"
+                type="number"
+                value="600"
+                min="100"
+                max="6000"
+                step="10"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- M2: Fitting Controls -->
         <div id="fittingControls" class="hidden">
-          <div class="section-label">ASME Fitting Catalog</div>
-          <div class="catalog-grid" id="catalogGrid">
+          <div class="section-label">
+            M2 — ASME B16.9 / B16.5 Fitting Catalog
+          </div>
+          <div class="catalog-grid">
             <button class="catalog-btn active" data-fitting="ELBOW_90">
               90° Elbow
             </button>
@@ -497,50 +631,126 @@
           </div>
         </div>
 
-        <!-- Mode: Pipe Dimensions -->
-        <div id="pipeControls">
-          <div class="section-label">Pipe Dimensions (mm)</div>
-          <div class="input-grid">
+        <!-- M3: Spool Assembly Workspace -->
+        <div id="assembleControls" class="hidden">
+          <div class="section-label">
+            M3 — 3D Spool Builder (Port Snapping &amp; Solver)
+          </div>
+          <div class="spool-strip" id="spoolStrip"></div>
+
+          <div class="input-grid" style="margin-top: 12px">
             <div class="field">
-              <label for="odInput">Outside Diameter (OD)</label>
+              <label for="spoolPipeLen">Pipe Spool Run (mm)</label>
               <input
-                id="odInput"
+                id="spoolPipeLen"
                 type="number"
-                value="114.3"
-                min="15"
-                max="600"
-                step="0.1"
+                value="500"
+                min="200"
+                max="1500"
+                step="50"
               />
             </div>
             <div class="field">
-              <label for="wtInput">Wall Thickness (WT)</label>
-              <input
-                id="wtInput"
-                type="number"
-                value="6.02"
-                min="1"
-                max="50"
-                step="0.1"
-              />
+              <label for="spoolRollAngle">Elbow Roll Orientation</label>
+              <select id="spoolRollAngle">
+                <option value="0">0° (Up +Y)</option>
+                <option value="90" selected>90° (Front +Z)</option>
+                <option value="180">180° (Down -Y)</option>
+                <option value="270">270° (Back -Z)</option>
+              </select>
             </div>
-            <div class="field" style="grid-column: span 2">
-              <label for="lenInput">Pipe Length (mm)</label>
-              <input
-                id="lenInput"
-                type="number"
-                value="600"
-                min="100"
-                max="6000"
-                step="10"
-              />
+          </div>
+
+          <div class="d-flex" style="display: flex; gap: 8px; margin-top: 10px">
+            <button
+              id="toggleEndFlangeBtn"
+              class="catalog-btn active"
+              style="flex: 1"
+            >
+              Toggle Outlet Weld-Neck Flange
+            </button>
+          </div>
+        </div>
+
+        <!-- M4: Measurement Tools, Cut List & Weld Map -->
+        <div id="measureControls" class="hidden">
+          <div class="section-label">
+            M4 — Measurement Engine, Cut List &amp; Weld Map
+          </div>
+          <div class="subtab-bar" style="margin-bottom: 10px">
+            <button class="subtab-btn active" data-m4tab="DISTANCE">
+              Point-to-Point
+            </button>
+            <button class="subtab-btn" data-m4tab="CUTLIST">Cut List</button>
+            <button class="subtab-btn" data-m4tab="WELDMAP">Weld Map</button>
+          </div>
+
+          <!-- M4 Subtab: Point-to-Point -->
+          <div id="m4DistancePane">
+            <div class="input-grid">
+              <div class="field">
+                <label for="ptASelect">Point A (Origin)</label>
+                <select id="ptASelect">
+                  <option value="FLG_IN">P1: Root Flange Face</option>
+                  <option value="ELB_CTR">P2: 90° Elbow Center</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ptBSelect">Point B (Target)</label>
+                <select id="ptBSelect">
+                  <option value="ELB_CTR">P2: 90° Elbow Center</option>
+                  <option value="SPOOL_OUT" selected>
+                    P3: Spool Outlet Port
+                  </option>
+                </select>
+              </div>
+            </div>
+            <div
+              class="specs-box"
+              style="margin-top: 10px"
+              id="m4DistBox"
+            ></div>
+          </div>
+
+          <!-- M4 Subtab: Cut List -->
+          <div id="m4CutlistPane" class="hidden">
+            <div class="specs-box" style="padding: 8px 10px">
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>Mark</th>
+                    <th>OD × WT</th>
+                    <th>Cut Len</th>
+                    <th>Wt</th>
+                  </tr>
+                </thead>
+                <tbody id="cutListBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- M4 Subtab: Weld Map -->
+          <div id="m4WeldmapPane" class="hidden">
+            <div class="specs-box" style="padding: 8px 10px">
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>Weld ID</th>
+                    <th>Joint</th>
+                    <th>Dia-In</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="weldMapBody"></tbody>
+              </table>
             </div>
           </div>
         </div>
 
         <!-- Material Selector (Shared) -->
-        <div>
+        <div id="materialSection">
           <div class="section-label">Material Grade</div>
-          <div class="material-grid" id="materialGrid">
+          <div class="material-grid">
             <button class="mat-btn active" data-mat="STAINLESS_STEEL">
               <span class="swatch" style="background: #b8c0cc"></span>Stainless
             </button>
@@ -562,29 +772,31 @@
           </div>
         </div>
 
-        <!-- Engineering Output Specs -->
+        <!-- Summary Output Box -->
         <div>
-          <div class="section-label">Fabrication Calculations</div>
-          <div class="specs-box">
+          <div class="section-label" id="summaryLabel">
+            Fabrication Calculations
+          </div>
+          <div class="specs-box" id="summarySpecsBox">
             <div class="spec-row">
-              <span class="spec-key">Outside Diameter (OD)</span>
-              <span class="spec-val" id="outOd">114.30 mm</span>
+              <span class="spec-key" id="k1">Outside Diameter (OD)</span>
+              <span class="spec-val" id="v1">114.30 mm</span>
             </div>
             <div class="spec-row">
-              <span class="spec-key">Inside Diameter (ID)</span>
-              <span class="spec-val highlight" id="outId">102.26 mm</span>
+              <span class="spec-key" id="k2">Inside Diameter (ID)</span>
+              <span class="spec-val highlight" id="v2">102.26 mm</span>
             </div>
             <div class="spec-row">
-              <span class="spec-key" id="outExtraLabel">Wall Area</span>
-              <span class="spec-val" id="outExtraVal">2,047.5 mm²</span>
+              <span class="spec-key" id="k3">Wall Area</span>
+              <span class="spec-val" id="v3">2,047.5 mm²</span>
             </div>
             <div class="spec-row">
-              <span class="spec-key">Material Volume</span>
-              <span class="spec-val" id="outVol">1,228.50 cm³</span>
+              <span class="spec-key" id="k4">Material Volume</span>
+              <span class="spec-val" id="v4">1,228.50 cm³</span>
             </div>
             <div class="spec-row">
-              <span class="spec-key">Estimated Weight</span>
-              <span class="spec-val success" id="outWeight">9.71 kg</span>
+              <span class="spec-key" id="k5">Estimated Weight</span>
+              <span class="spec-val success" id="v5">9.71 kg</span>
             </div>
           </div>
         </div>
@@ -687,6 +899,7 @@
 
       const state = {
         mode: "PIPE",
+        m4Tab: "DISTANCE",
         fitting: "ELBOW_90",
         material: "STAINLESS_STEEL",
         od: 114.3,
@@ -694,12 +907,16 @@
         len: 600,
         nps: "2",
         sch: "SCH_40",
-        rotX: 0.45,
-        rotY: 0.65,
+        spoolPipeLen: 500,
+        spoolRollDeg: 90,
+        hasOutletFlange: true,
+        selectedNode: "P-101",
+        weldStatuses: { W1: "PASSED", W2: "FIT_UP", W3: "PENDING" },
+        rotX: 0.42,
+        rotY: 0.68,
         zoom: 1,
       };
 
-      // --- Three.js Scene Setup ---
       const wrap = document.getElementById("viewportCanvasWrap");
       let renderer, scene, camera, modelGroup;
       let isDragging = false;
@@ -717,9 +934,9 @@
         scene.background = new THREE.Color(0x0a0e14);
 
         const w = wrap.clientWidth || 640;
-        const h = wrap.clientHeight || 400;
+        const h = wrap.clientHeight || 420;
         camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-        camera.position.set(0, 1.4, 5.2);
+        camera.position.set(0, 1.5, 5.4);
         camera.lookAt(0, 0, 0);
 
         renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -727,18 +944,16 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         wrap.appendChild(renderer.domElement);
 
-        // Industrial lighting
-        scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+        scene.add(new THREE.AmbientLight(0xffffff, 0.6));
         const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
         keyLight.position.set(5, 8, 6);
         scene.add(keyLight);
-        const rimLight = new THREE.DirectionalLight(0x00b4ff, 0.7);
+        const rimLight = new THREE.DirectionalLight(0x00b4ff, 0.75);
         rimLight.position.set(-6, -3, -5);
         scene.add(rimLight);
 
-        // Technical grid
         const grid = new THREE.GridHelper(10, 20, 0x00b4ff, 0x1c2733);
-        grid.position.y = -1.3;
+        grid.position.y = -1.35;
         grid.material.opacity = 0.35;
         grid.material.transparent = true;
         scene.add(grid);
@@ -746,7 +961,6 @@
         modelGroup = new THREE.Group();
         scene.add(modelGroup);
 
-        // Pointer drag + wheel zoom
         wrap.addEventListener("pointerdown", (e) => {
           isDragging = true;
           prevX = e.clientX;
@@ -765,7 +979,7 @@
           (e) => {
             e.preventDefault();
             state.zoom = Math.min(
-              1.8,
+              1.85,
               Math.max(0.55, state.zoom - e.deltaY * 0.001),
             );
           },
@@ -784,7 +998,7 @@
         function animate() {
           requestAnimationFrame(animate);
           if (!isDragging) {
-            state.rotY += 0.004;
+            state.rotY += 0.0035;
           }
           modelGroup.rotation.x = state.rotX;
           modelGroup.rotation.y = state.rotY;
@@ -794,14 +1008,33 @@
         animate();
       }
 
-      function createMaterial() {
+      function createMaterial(highlight) {
         const spec = MATERIALS[state.material];
         return new THREE.MeshStandardMaterial({
-          color: spec.color,
+          color: highlight ? 0x00b4ff : spec.color,
           metalness: spec.metalness,
           roughness: spec.roughness,
           side: THREE.DoubleSide,
         });
+      }
+
+      function createFlangeGroup(rPipe, mat) {
+        const g = new THREE.Group();
+        const flgR = rPipe * 2.05;
+        const disc = new THREE.Mesh(
+          new THREE.CylinderGeometry(flgR, flgR, 0.16, 36),
+          mat,
+        );
+        disc.rotation.z = Math.PI / 2;
+        g.add(disc);
+        const hub = new THREE.Mesh(
+          new THREE.CylinderGeometry(rPipe, rPipe * 1.25, 0.35, 32),
+          mat,
+        );
+        hub.rotation.z = Math.PI / 2;
+        hub.position.x = 0.22;
+        g.add(hub);
+        return g;
       }
 
       function rebuildMesh() {
@@ -811,13 +1044,12 @@
           if (child.geometry) child.geometry.dispose();
         }
 
-        const mat = createMaterial();
+        const mat = createMaterial(false);
 
         if (state.mode === "PIPE") {
           const od = Math.max(20, Math.min(300, state.od));
           const wt = Math.max(2, Math.min(od * 0.45, state.wt));
           const len = Math.max(150, Math.min(1800, state.len));
-
           const rOut = (od / 120) * 0.65;
           const rIn = Math.max(0.05, ((od - 2 * wt) / 120) * 0.65);
           const length = (len / 450) * 1.8;
@@ -842,11 +1074,9 @@
           pipeWrap.add(outer, inner, topCap, botCap);
           pipeWrap.rotation.z = Math.PI / 2;
           modelGroup.add(pipeWrap);
-        } else {
+        } else if (state.mode === "FITTING") {
           const std = STANDARDS[state.nps];
           const rPipe = Math.max(0.24, Math.min(0.65, std.od / 170));
-          const wtRatio = std.sch[state.sch] / std.od;
-          const rIn = rPipe * (1 - 2 * wtRatio);
 
           if (state.fitting === "ELBOW_90" || state.fitting === "ELBOW_45") {
             const arc =
@@ -877,10 +1107,7 @@
             );
             cone.rotation.z = Math.PI / 2;
             modelGroup.add(cone);
-          } else if (
-            state.fitting === "FLANGE" ||
-            state.fitting === "BLIND_FLANGE"
-          ) {
+          } else {
             const flgR = rPipe * 2.1;
             const disc = new THREE.Mesh(
               new THREE.CylinderGeometry(flgR, flgR, 0.28, 40),
@@ -888,7 +1115,6 @@
             );
             disc.rotation.z = Math.PI / 2;
             modelGroup.add(disc);
-
             if (state.fitting === "FLANGE") {
               const hub = new THREE.Mesh(
                 new THREE.CylinderGeometry(rPipe, rPipe * 1.25, 0.85, 36),
@@ -898,27 +1124,238 @@
               hub.position.x = 0.52;
               modelGroup.add(hub);
             }
-
-            // Bolt holes visual markers
-            for (let i = 0; i < std.holes; i++) {
-              const angle = (i / std.holes) * Math.PI * 2;
-              const bolt = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.06, 0.06, 0.34, 14),
-                new THREE.MeshStandardMaterial({ color: 0x0d1117 }),
-              );
-              bolt.rotation.z = Math.PI / 2;
-              bolt.position.set(
-                0,
-                Math.cos(angle) * flgR * 0.76,
-                Math.sin(angle) * flgR * 0.76,
-              );
-              modelGroup.add(bolt);
-            }
           }
+        } else {
+          // M3 & M4: Multi-component Port-Snapped 3D Spool
+          const rPipe = 0.26;
+          const runLen = (state.spoolPipeLen / 500) * 1.65;
+          const elbowR = 0.55;
+
+          const spoolGroup = new THREE.Group();
+          spoolGroup.position.set(-0.7, -0.1, 0);
+
+          // 1. Root Weld-Neck Flange
+          const rootFlg = createFlangeGroup(
+            rPipe,
+            createMaterial(state.selectedNode === "FLG-1"),
+          );
+          rootFlg.position.set(0, 0, 0);
+          spoolGroup.add(rootFlg);
+
+          // 2. Straight Pipe Run (P-101)
+          const pipeMesh = new THREE.Mesh(
+            new THREE.CylinderGeometry(rPipe, rPipe, runLen, 32),
+            createMaterial(state.selectedNode === "P-101"),
+          );
+          pipeMesh.rotation.z = Math.PI / 2;
+          pipeMesh.position.set(0.35 + runLen / 2, 0, 0);
+          spoolGroup.add(pipeMesh);
+
+          // Weld ring indicator W1 & W2
+          const weldMat = new THREE.MeshBasicMaterial({ color: 0xffb300 });
+          const w1 = new THREE.Mesh(
+            new THREE.TorusGeometry(rPipe * 1.04, 0.025, 12, 28),
+            weldMat,
+          );
+          w1.rotation.y = Math.PI / 2;
+          w1.position.set(0.35, 0, 0);
+          const w2 = w1.clone();
+          w2.position.set(0.35 + runLen, 0, 0);
+          spoolGroup.add(w1, w2);
+
+          // 3. 90° Elbow + Roll Orientation
+          const elbowPivot = new THREE.Group();
+          elbowPivot.position.set(0.35 + runLen, 0, 0);
+          elbowPivot.rotation.x = THREE.MathUtils.degToRad(
+            state.spoolRollDeg - 90,
+          );
+
+          const elbowMesh = new THREE.Mesh(
+            new THREE.TorusGeometry(elbowR, rPipe, 24, 32, Math.PI / 2),
+            createMaterial(state.selectedNode === "ELB-1"),
+          );
+          elbowMesh.rotation.z = -Math.PI / 2;
+          elbowMesh.position.set(0, elbowR, 0);
+          elbowPivot.add(elbowMesh);
+
+          // 4. Short Outlet Spool + Optional Outlet Flange
+          const outletPipe = new THREE.Mesh(
+            new THREE.CylinderGeometry(rPipe, rPipe, 0.85, 32),
+            createMaterial(state.selectedNode === "P-102"),
+          );
+          outletPipe.position.set(elbowR, elbowR + 0.425, 0);
+          elbowPivot.add(outletPipe);
+
+          if (state.hasOutletFlange) {
+            const outFlg = createFlangeGroup(
+              rPipe,
+              createMaterial(state.selectedNode === "FLG-2"),
+            );
+            outFlg.rotation.z = -Math.PI / 2;
+            outFlg.position.set(elbowR, elbowR + 0.95, 0);
+            elbowPivot.add(outFlg);
+          }
+
+          spoolGroup.add(elbowPivot);
+
+          // M4 Measurement Line Overlay
+          if (state.mode === "MEASURE") {
+            const ptA = new THREE.Vector3(0, 0, 0);
+            const ptBLocal = new THREE.Vector3(elbowR, elbowR + 0.85, 0);
+            ptBLocal.applyAxisAngle(
+              new THREE.Vector3(1, 0, 0),
+              THREE.MathUtils.degToRad(state.spoolRollDeg - 90),
+            );
+            ptBLocal.add(new THREE.Vector3(0.35 + runLen, 0, 0));
+
+            const lineGeo = new THREE.BufferGeometry().setFromPoints([
+              ptA,
+              ptBLocal,
+            ]);
+            const lineMat = new THREE.LineBasicMaterial({ color: 0x00e676 });
+            spoolGroup.add(new THREE.Line(lineGeo, lineMat));
+
+            const dotGeo = new THREE.SphereGeometry(0.08, 16, 16);
+            const dotMat = new THREE.MeshBasicMaterial({ color: 0x00e676 });
+            const sA = new THREE.Mesh(dotGeo, dotMat);
+            sA.position.copy(ptA);
+            const sB = new THREE.Mesh(dotGeo, dotMat);
+            sB.position.copy(ptBLocal);
+            spoolGroup.add(sA, sB);
+          }
+
+          modelGroup.add(spoolGroup);
         }
       }
 
-      function updateCalculations() {
+      function computeSpoolData() {
+        const od = 114.3;
+        const wt = 6.02;
+        const elbowTakeoff = 152.4;
+        const flgHub = 76.2;
+        const run1 = state.spoolPipeLen;
+        const run2 = 300;
+        const gap = 3;
+
+        const rad = ((state.spoolRollDeg - 90) * Math.PI) / 180;
+        const xTotal = flgHub + run1 + elbowTakeoff;
+        const yRaw = elbowTakeoff + run2 + (state.hasOutletFlange ? flgHub : 0);
+        const yTotal = Math.cos(rad) * yRaw;
+        const zTotal = Math.sin(rad) * yRaw;
+        const dist3d = Math.sqrt(
+          xTotal * xTotal + yTotal * yTotal + zTotal * zTotal,
+        );
+
+        return {
+          od,
+          wt,
+          id: od - 2 * wt,
+          run1,
+          run2,
+          gap,
+          xTotal,
+          yTotal,
+          zTotal,
+          dist3d,
+          totalCutMm: run1 - gap + (run2 - gap),
+          totalWeightKg:
+            12.8 +
+            ((run1 + run2) / 1000) * 16.07 +
+            (state.hasOutletFlange ? 6.8 : 0),
+        };
+      }
+
+      function renderSpoolStrip() {
+        const items = [
+          { id: "FLG-1", label: "WN Flange (In)" },
+          { id: "P-101", label: `Pipe (${state.spoolPipeLen}mm)` },
+          { id: "ELB-1", label: `90° Elbow (${state.spoolRollDeg}°)` },
+          { id: "P-102", label: "Pipe (300mm)" },
+        ];
+        if (state.hasOutletFlange) {
+          items.push({ id: "FLG-2", label: "WN Flange (Out)" });
+        }
+        const strip = document.getElementById("spoolStrip");
+        strip.innerHTML = "";
+        items.forEach((it) => {
+          const btn = document.createElement("button");
+          btn.className = `spool-node ${state.selectedNode === it.id ? "active" : ""}`;
+          btn.textContent = `${it.id}: ${it.label}`;
+          btn.addEventListener("click", () => {
+            state.selectedNode = it.id;
+            renderSpoolStrip();
+            rebuildMesh();
+          });
+          strip.appendChild(btn);
+        });
+      }
+
+      function renderMeasureTables() {
+        const sp = computeSpoolData();
+        const ptA = document.getElementById("ptASelect").value;
+        const ptB = document.getElementById("ptBSelect").value;
+
+        let dx = sp.xTotal;
+        let dy = sp.yTotal;
+        let dz = sp.zTotal;
+        if (ptA === "ELB_CTR" && ptB === "SPOOL_OUT") {
+          dx = 0;
+          dy = sp.yTotal;
+          dz = sp.zTotal;
+        } else if (ptA === "FLG_IN" && ptB === "ELB_CTR") {
+          dx = sp.xTotal;
+          dy = 0;
+          dz = 0;
+        }
+        const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+        document.getElementById("m4DistBox").innerHTML = `
+          <div class="spec-row"><span class="spec-key">3D True Distance</span><span class="spec-val highlight">${dist.toFixed(1)} mm</span></div>
+          <div class="spec-row"><span class="spec-key">Offsets (ΔX / ΔY / ΔZ)</span><span class="spec-val">${dx.toFixed(0)} / ${dy.toFixed(0)} / ${dz.toFixed(0)} mm</span></div>
+        `;
+
+        document.getElementById("cutListBody").innerHTML = `
+          <tr>
+            <td>P-101</td>
+            <td>114.3 × 6.02</td>
+            <td>${(sp.run1 - sp.gap).toFixed(0)} mm</td>
+            <td>${((sp.run1 / 1000) * 16.07).toFixed(1)} kg</td>
+          </tr>
+          <tr>
+            <td>P-102</td>
+            <td>114.3 × 6.02</td>
+            <td>${(sp.run2 - sp.gap).toFixed(0)} mm</td>
+            <td>${((sp.run2 / 1000) * 16.07).toFixed(1)} kg</td>
+          </tr>
+        `;
+
+        const welds = [
+          { id: "W1", joint: "FLG-1 → P-101", diaIn: '4.0"' },
+          { id: "W2", joint: "P-101 → ELB-1", diaIn: '4.0"' },
+          { id: "W3", joint: "ELB-1 → P-102", diaIn: '4.0"' },
+        ];
+        const tbody = document.getElementById("weldMapBody");
+        tbody.innerHTML = "";
+        welds.forEach((w) => {
+          const st = state.weldStatuses[w.id] || "PENDING";
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${w.id}</td>
+            <td>${w.joint}</td>
+            <td>${w.diaIn}</td>
+            <td><button class="status-pill status-${st}">${st}</button></td>
+          `;
+          tr.querySelector("button").addEventListener("click", () => {
+            const order = ["PENDING", "FIT_UP", "PASSED"];
+            state.weldStatuses[w.id] =
+              order[(order.indexOf(st) + 1) % order.length];
+            renderMeasureTables();
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      function updateAll() {
         const mat = MATERIALS[state.material];
 
         if (state.mode === "PIPE") {
@@ -929,84 +1366,98 @@
           state.od = od;
           state.wt = wt;
           state.len = len;
-
           const id = Math.max(0, od - 2 * wt);
-          const wallAreaMm2 =
-            (Math.PI / 4) * (Math.pow(od, 2) - Math.pow(id, 2));
-          const volCm3 = (wallAreaMm2 * len) / 1000;
+          const wallArea = (Math.PI / 4) * (Math.pow(od, 2) - Math.pow(id, 2));
+          const volCm3 = (wallArea * len) / 1000;
           const weightKg = (volCm3 / 1e6) * mat.density;
 
           document.getElementById("hudModelLabel").textContent =
-            `Straight Pipe • ${mat.label}`;
+            `M1 Straight Pipe • ${mat.label}`;
           document.getElementById("hudFormula").textContent =
             "ID = OD − 2 × WT | Real-Time Geometry Engine";
-          document.getElementById("outOd").textContent = `${od.toFixed(2)} mm`;
-          document.getElementById("outId").textContent =
-            id > 0 ? `${id.toFixed(2)} mm` : "Invalid WT";
-          document.getElementById("outExtraLabel").textContent = "Wall Area";
-          document.getElementById("outExtraVal").textContent =
-            `${wallAreaMm2.toFixed(1)} mm²`;
-          document.getElementById("outVol").textContent =
+          document.getElementById("summaryLabel").textContent =
+            "Pipe Geometry Calculations";
+          document.getElementById("k1").textContent = "Outside Diameter (OD)";
+          document.getElementById("v1").textContent = `${od.toFixed(2)} mm`;
+          document.getElementById("k2").textContent = "Inside Diameter (ID)";
+          document.getElementById("v2").textContent = `${id.toFixed(2)} mm`;
+          document.getElementById("k3").textContent = "Wall Area";
+          document.getElementById("v3").textContent =
+            `${wallArea.toFixed(1)} mm²`;
+          document.getElementById("k4").textContent = "Material Volume";
+          document.getElementById("v4").textContent =
             `${volCm3.toFixed(2)} cm³`;
-          document.getElementById("outWeight").textContent =
+          document.getElementById("k5").textContent = "Estimated Weight";
+          document.getElementById("v5").textContent =
             `${weightKg.toFixed(2)} kg`;
-        } else {
+        } else if (state.mode === "FITTING") {
           const std = STANDARDS[state.nps];
           const wt = std.sch[state.sch];
-          const od = std.od;
-          const id = od - 2 * wt;
-          const wallAreaMm2 =
-            (Math.PI / 4) * (Math.pow(od, 2) - Math.pow(id, 2));
-
-          let effLenMm = std.elbow90 * 1.57;
-          let extraLabel = "Center-to-Face";
-          let extraVal = `${std.elbow90.toFixed(1)} mm`;
-
-          if (state.fitting === "ELBOW_45") {
-            effLenMm = std.elbow90 * 0.785;
-            extraVal = `${std.elbow45.toFixed(1)} mm`;
-          } else if (state.fitting === "TEE_EQUAL") {
-            effLenMm = std.elbow90 * 2.4;
-            extraLabel = "Run × Branch";
-            extraVal = `${(std.elbow90 * 2).toFixed(0)} × ${std.elbow90.toFixed(0)} mm`;
-          } else if (state.fitting === "REDUCER") {
-            effLenMm = 88.9;
-            extraLabel = "Overall Length";
-            extraVal = "88.9 mm";
-          } else if (
-            state.fitting === "FLANGE" ||
-            state.fitting === "BLIND_FLANGE"
-          ) {
-            effLenMm = std.flangeThk * 3.8;
-            extraLabel = "Flange OD (Class 150)";
-            extraVal = `${std.flangeOd.toFixed(1)} mm`;
-          }
-
-          const volCm3 = (wallAreaMm2 * effLenMm) / 1000;
+          const id = std.od - 2 * wt;
+          const wallArea =
+            (Math.PI / 4) * (Math.pow(std.od, 2) - Math.pow(id, 2));
+          const effLen =
+            state.fitting === "ELBOW_45"
+              ? std.elbow90 * 0.785
+              : std.elbow90 * 1.57;
+          const volCm3 = (wallArea * effLen) / 1000;
           const weightKg = (volCm3 / 1e6) * mat.density;
 
-          const activeFitText = document
-            .querySelector(`.catalog-btn[data-fitting="${state.fitting}"]`)
-            .textContent.trim();
-
           document.getElementById("hudModelLabel").textContent =
-            `${activeFitText} (${state.nps}" ${state.sch.replace("_", " ")}) • ${mat.label}`;
+            `M2 ${state.fitting} (${state.nps}" ${state.sch.replace("_", " ")}) • ${mat.label}`;
           document.getElementById("hudFormula").textContent =
             "ASME B16.9 / B16.5 Dimensional Standards";
-          document.getElementById("outOd").textContent = `${od.toFixed(2)} mm`;
-          document.getElementById("outId").textContent = `${id.toFixed(2)} mm`;
-          document.getElementById("outExtraLabel").textContent = extraLabel;
-          document.getElementById("outExtraVal").textContent = extraVal;
-          document.getElementById("outVol").textContent =
+          document.getElementById("summaryLabel").textContent =
+            "Fitting Engineering Specs";
+          document.getElementById("k1").textContent = "Standard OD";
+          document.getElementById("v1").textContent = `${std.od.toFixed(2)} mm`;
+          document.getElementById("k2").textContent = "Inside Diameter (ID)";
+          document.getElementById("v2").textContent = `${id.toFixed(2)} mm`;
+          document.getElementById("k3").textContent = "Center-to-Face";
+          document.getElementById("v3").textContent =
+            `${std.elbow90.toFixed(1)} mm`;
+          document.getElementById("k4").textContent = "Material Volume";
+          document.getElementById("v4").textContent =
             `${volCm3.toFixed(2)} cm³`;
-          document.getElementById("outWeight").textContent =
+          document.getElementById("k5").textContent = "Fitting Weight";
+          document.getElementById("v5").textContent =
             `${weightKg.toFixed(2)} kg`;
+        } else {
+          const sp = computeSpoolData();
+          renderSpoolStrip();
+          renderMeasureTables();
+
+          document.getElementById("hudModelLabel").textContent =
+            state.mode === "ASSEMBLE"
+              ? `M3 Spool-01 (${state.hasOutletFlange ? 5 : 4} pcs) • Validated`
+              : `M4 Measure & Cut List • ${sp.totalCutMm.toFixed(0)} mm Cut`;
+          document.getElementById("hudFormula").textContent =
+            state.mode === "ASSEMBLE"
+              ? "3D Port-Snapping Solver & Weld Joint Detection"
+              : "Point-to-Point 3D Vector + ASME Weld Gap Deductions";
+          document.getElementById("summaryLabel").textContent =
+            "Spool Assembly Report";
+          document.getElementById("k1").textContent = "Total Pipe Cut Length";
+          document.getElementById("v1").textContent =
+            `${sp.totalCutMm.toFixed(0)} mm`;
+          document.getElementById("k2").textContent = "3D Overall Span";
+          document.getElementById("v2").textContent =
+            `${sp.dist3d.toFixed(1)} mm`;
+          document.getElementById("k3").textContent = "Weld Joints";
+          document.getElementById("v3").textContent = state.hasOutletFlange
+            ? "4 Butt Welds (16.0 Dia-In)"
+            : "3 Butt Welds (12.0 Dia-In)";
+          document.getElementById("k4").textContent = "6m Stock Usage";
+          document.getElementById("v4").textContent =
+            `${((sp.totalCutMm / 6000) * 100).toFixed(1)}%`;
+          document.getElementById("k5").textContent = "Total Spool Weight";
+          document.getElementById("v5").textContent =
+            `${sp.totalWeightKg.toFixed(2)} kg`;
         }
 
         rebuildMesh();
       }
 
-      // Event Bindings
       document.querySelectorAll(".mode-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
           document
@@ -1021,19 +1472,44 @@
           document
             .getElementById("fittingControls")
             .classList.toggle("hidden", state.mode !== "FITTING");
+          document
+            .getElementById("assembleControls")
+            .classList.toggle("hidden", state.mode !== "ASSEMBLE");
+          document
+            .getElementById("measureControls")
+            .classList.toggle("hidden", state.mode !== "MEASURE");
 
-          updateCalculations();
+          updateAll();
         });
       });
 
-      document.querySelectorAll(".catalog-btn").forEach((btn) => {
+      document.querySelectorAll(".subtab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document
-            .querySelectorAll(".catalog-btn")
+            .querySelectorAll(".subtab-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const tab = btn.dataset.m4tab;
+          document
+            .getElementById("m4DistancePane")
+            .classList.toggle("hidden", tab !== "DISTANCE");
+          document
+            .getElementById("m4CutlistPane")
+            .classList.toggle("hidden", tab !== "CUTLIST");
+          document
+            .getElementById("m4WeldmapPane")
+            .classList.toggle("hidden", tab !== "WELDMAP");
+        });
+      });
+
+      document.querySelectorAll(".catalog-btn[data-fitting]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".catalog-btn[data-fitting]")
             .forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           state.fitting = btn.dataset.fitting;
-          updateCalculations();
+          updateAll();
         });
       });
 
@@ -1044,34 +1520,59 @@
             .forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           state.material = btn.dataset.mat;
-          updateCalculations();
+          updateAll();
         });
       });
 
       ["odInput", "wtInput", "lenInput"].forEach((id) => {
-        document
-          .getElementById(id)
-          .addEventListener("input", updateCalculations);
+        document.getElementById(id).addEventListener("input", updateAll);
       });
 
       document.getElementById("npsSelect").addEventListener("change", (e) => {
         state.nps = e.target.value;
-        updateCalculations();
+        updateAll();
       });
 
       document.getElementById("schSelect").addEventListener("change", (e) => {
         state.sch = e.target.value;
-        updateCalculations();
+        updateAll();
+      });
+
+      document.getElementById("spoolPipeLen").addEventListener("input", (e) => {
+        state.spoolPipeLen = Math.max(
+          200,
+          Math.min(1500, parseFloat(e.target.value) || 500),
+        );
+        updateAll();
+      });
+
+      document
+        .getElementById("spoolRollAngle")
+        .addEventListener("change", (e) => {
+          state.spoolRollDeg = parseInt(e.target.value, 10);
+          updateAll();
+        });
+
+      document
+        .getElementById("toggleEndFlangeBtn")
+        .addEventListener("click", (e) => {
+          state.hasOutletFlange = !state.hasOutletFlange;
+          e.currentTarget.classList.toggle("active", state.hasOutletFlange);
+          updateAll();
+        });
+
+      ["ptASelect", "ptBSelect"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", updateAll);
       });
 
       document.getElementById("resetViewBtn").addEventListener("click", () => {
-        state.rotX = 0.45;
-        state.rotY = 0.65;
+        state.rotX = 0.42;
+        state.rotY = 0.68;
         state.zoom = 1;
       });
 
       initThree();
-      updateCalculations();
+      updateAll();
     </script>
   </body>
 </html>
