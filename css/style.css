@@ -638,10 +638,83 @@
 /* Portfolio Item Enhancements */
 .portfolio-item {
   cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease;
+  border-radius: 12px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.portfolio-item:hover {
+  background-color: #f8fafe;
 }
 .portfolio-item .view-img a {
   transition: transform 0.3s;
 }
 .portfolio-item:hover .view-img a {
   transform: scale(1.1);
+}
+
+/* Hero Developer Snapshot Card */
+.hero-snapshot-card {
+  background: linear-gradient(145deg, #16243d 0%, #0e182a 100%);
+  border: 1px solid rgba(1, 95, 201, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 20px 45px rgba(22, 36, 61, 0.18);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.hero-snapshot-header {
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.hero-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.9rem;
+}
+
+.hero-stat-row:last-child {
+  border-bottom: none;
+}
+
+.about-content .about-img {
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(22, 36, 61, 0.12);
+}
+
+.about-content .about-img img {
+  border-radius: 10px;
+}
+
+.skills-item {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.skills-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(22, 36, 61, 0.08) !important;
 }
