@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      ASL Gesture Recognizer — TensorFlow/Keras &amp; OpenCV Simulator
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"
+    />
+    <style>
+      :root {
+        --bg: #070b18;
+        --panel: #10172b;
+        --card: #18223d;
+        --border: rgba(255, 255, 255, 0.1);
+        --cyan: #06b6d4;
+        --indigo: #6366f1;
+        --emerald: #10b981;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .topbar {
+        background: var(--panel);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #6366f1, #06b6d4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .repo-btn {
+        background: var(--card);
+        color: var(--text);
+        text-decoration: none;
+        border: 1px solid var(--border);
+        padding: 7px 13px;
+        border-radius: 8px;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+
+      .workspace {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 16px;
+        padding: 16px 20px;
+        max-width: 1280px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      @media (max-width: 900px) {
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .sec-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--cyan);
+        font-weight: 700;
+      }
+
+      /* OpenCV Camera Frame */
+      .opencv-frame {
+        background: #040711;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .roi-box {
+        width: 240px;
+        height: 220px;
+        border: 2.5px solid var(--emerald);
+        border-radius: 10px;
+        background: radial-gradient(
+          circle at center,
+          rgba(16, 185, 129, 0.14),
+          rgba(7, 11, 24, 0.9)
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .roi-badge {
+        position: absolute;
+        top: -13px;
+        left: 10px;
+        background: var(--emerald);
+        color: #052e16;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 2px 9px;
+        border-radius: 6px;
+      }
+
+      .hand-glyph {
+        font-size: 4.5rem;
+        line-height: 1;
+      }
+
+      .gesture-name {
+        margin-top: 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.85rem;
+        color: #38bdf8;
+      }
+
+      .sentence-bar {
+        width: 100%;
+        background: #000000;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .gesture-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 7px;
+      }
+
+      @media (max-width: 520px) {
+        .gesture-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .g-btn {
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 8px;
+        padding: 8px 4px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .g-btn.active {
+        border-color: var(--cyan);
+        background: rgba(6, 182, 212, 0.18);
+      }
+
+      .ctrl-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .ctrl-btn {
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 7px 12px;
+        border-radius: 8px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .ctrl-btn.primary {
+        background: linear-gradient(135deg, #6366f1, #06b6d4);
+        border: none;
+      }
+
+      .prob-row {
+        margin-bottom: 10px;
+      }
+
+      .prob-head {
+        display: flex;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.78rem;
+        margin-bottom: 4px;
+      }
+
+      .prob-track {
+        height: 8px;
+        background: #1e293b;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .prob-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #6366f1, #10b981);
+        transition: width 0.25s ease;
+      }
+
+      .layer-box {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.74rem;
+        color: #cbd5e1;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon"><i class="fas fa-hands"></i></span>
+        <div>
+          <div style="font-weight: 700; font-size: 0.98rem">
+            ASL Gesture Recognizer — Deep Learning Vision Pipeline
+          </div>
+          <div style="font-size: 0.72rem; color: var(--muted)">
+            TensorFlow / Keras 3-Block CNN &bull; OpenCV Webcam Smoothing &bull;
+            28 ASL Classes
+          </div>
+        </div>
+      </div>
+
+      <a
+        href="https://github.com/MANOJ7263/Gesture-recognizer-.git"
+        target="_blank"
+        class="repo-btn"
+      >
+        <i class="fab fa-github"></i> GitHub Repo
+      </a>
+    </header>
+
+    <main class="workspace">
+      <!-- Left: Simulated OpenCV Webcam + Sentence Buffer -->
+      <section class="panel">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <span class="sec-label">predict.py --webcam (ROI + Smoothing)</span>
+          <span style="font-size: 0.72rem; color: var(--muted)">
+            Window: 8 frames &bull; Threshold &ge; 50%
+          </span>
+        </div>
+
+        <div class="opencv-frame">
+          <div class="roi-box">
+            <span class="roi-badge" id="roiBadge">H (96.4%)</span>
+            <div class="hand-glyph" id="handGlyph">🤌</div>
+            <div class="gesture-name" id="gestureDesc">ASL Sign: H</div>
+          </div>
+
+          <div class="sentence-bar">
+            <span
+              >Text: <strong id="sentenceOut">HELLO</strong
+              ><span style="color: #06b6d4">_</span></span
+            >
+            <span style="font-size: 0.72rem; color: #94a3b8">64×64 RGB</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-label" style="margin-bottom: 6px">
+            Select Hand Gesture Input (Test Class)
+          </div>
+          <div class="gesture-grid" id="gestureGrid"></div>
+        </div>
+
+        <div class="ctrl-row">
+          <button class="ctrl-btn primary" id="btnAppend">
+            [S] Append Char
+          </button>
+          <button class="ctrl-btn" id="btnBack">[B] Backspace</button>
+          <button class="ctrl-btn" id="btnClear">[C] Clear Text</button>
+        </div>
+      </section>
+
+      <!-- Right: Softmax Probabilities & CNN Architecture -->
+      <section class="panel">
+        <span class="sec-label"
+          >Top-3 Softmax Inference (`asl_model.keras`)</span
+        >
+        <div id="probsContainer"></div>
+
+        <span class="sec-label" style="margin-top: 4px">
+          CNN Model Architecture (`train_model.py`)
+        </span>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div class="layer-box">
+            1. Input(64×64×3) → RandomRotation/Zoom/Contrast → Rescale(1/255)
+          </div>
+          <div class="layer-box">
+            2. Conv2D(32, 3×3) + BatchNorm + MaxPool2D(2×2)
+          </div>
+          <div class="layer-box">
+            3. Conv2D(64, 3×3) + BatchNorm + MaxPool2D(2×2)
+          </div>
+          <div class="layer-box">
+            4. Conv2D(128, 3×3) + BatchNorm + MaxPool2D(2×2)
+          </div>
+          <div class="layer-box">
+            5. GlobalAveragePooling2D → Dense(128, ReLU) → Dropout(0.5) →
+            Softmax(28)
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const GESTURES = [
+        {
+          key: "H",
+          emoji: "🤏",
+          top: [
+            ["H", 96.4],
+            ["G", 2.3],
+            ["U", 0.9],
+          ],
+        },
+        {
+          key: "E",
+          emoji: "✊",
+          top: [
+            ["E", 94.8],
+            ["S", 3.4],
+            ["M", 1.1],
+          ],
+        },
+        {
+          key: "L",
+          emoji: "👆",
+          top: [
+            ["L", 97.9],
+            ["D", 1.2],
+            ["G", 0.5],
+          ],
+        },
+        {
+          key: "O",
+          emoji: "👌",
+          top: [
+            ["O", 95.1],
+            ["C", 3.0],
+            ["Q", 1.2],
+          ],
+        },
+        {
+          key: "A",
+          emoji: "👊",
+          top: [
+            ["A", 96.2],
+            ["S", 2.1],
+            ["T", 1.0],
+          ],
+        },
+        {
+          key: "B",
+          emoji: "🖐",
+          top: [
+            ["B", 97.1],
+            ["4", 1.8],
+            ["U", 0.7],
+          ],
+        },
+        {
+          key: "C",
+          emoji: "🤏",
+          top: [
+            ["C", 93.6],
+            ["O", 4.5],
+            ["G", 1.1],
+          ],
+        },
+        {
+          key: "I",
+          emoji: "🤙",
+          top: [
+            ["I", 95.5],
+            ["J", 2.8],
+            ["Y", 1.2],
+          ],
+        },
+        {
+          key: "V",
+          emoji: "✌",
+          top: [
+            ["V", 98.2],
+            ["U", 1.1],
+            ["K", 0.4],
+          ],
+        },
+        {
+          key: "W",
+          emoji: "🖖",
+          top: [
+            ["W", 96.0],
+            ["F", 2.4],
+            ["V", 1.0],
+          ],
+        },
+        {
+          key: "Y",
+          emoji: "🤙",
+          top: [
+            ["Y", 96.8],
+            ["I", 2.0],
+            ["L", 0.8],
+          ],
+        },
+        {
+          key: "space",
+          emoji: "✋",
+          top: [
+            ["space", 94.2],
+            ["B", 3.1],
+            ["nothing", 1.8],
+          ],
+        },
+      ];
+
+      let active = GESTURES[0];
+      let sentence = ["H", "E", "L", "L", "O"];
+
+      const grid = document.getElementById("gestureGrid");
+
+      function render() {
+        document.getElementById("roiBadge").textContent =
+          `${active.key} (${active.top[0][1].toFixed(1)}%)`;
+        document.getElementById("handGlyph").textContent = active.emoji;
+        document.getElementById("gestureDesc").textContent =
+          `ASL Sign: ${active.key}`;
+        document.getElementById("sentenceOut").textContent =
+          sentence.join("") || "(empty)";
+
+        grid.innerHTML = "";
+        GESTURES.forEach((g) => {
+          const btn = document.createElement("button");
+          btn.className = `g-btn ${g.key === active.key ? "active" : ""}`;
+          btn.textContent = g.key === "space" ? "SPC" : g.key;
+          btn.addEventListener("click", () => {
+            active = g;
+            render();
+          });
+          grid.appendChild(btn);
+        });
+
+        const probsBox = document.getElementById("probsContainer");
+        probsBox.innerHTML = "";
+        active.top.forEach(([label, pct], i) => {
+          const row = document.createElement("div");
+          row.className = "prob-row";
+          row.innerHTML = `
+            <div class="prob-head">
+              <span>${i + 1}. ${label}</span>
+              <span>${pct.toFixed(1)}%</span>
+            </div>
+            <div class="prob-track">
+              <div class="prob-fill" style="width:${pct}%"></div>
+            </div>
+          `;
+          probsBox.appendChild(row);
+        });
+      }
+
+      function appendActive() {
+        sentence.push(active.key === "space" ? " " : active.key);
+        render();
+      }
+
+      document
+        .getElementById("btnAppend")
+        .addEventListener("click", appendActive);
+      document.getElementById("btnBack").addEventListener("click", () => {
+        sentence.pop();
+        render();
+      });
+      document.getElementById("btnClear").addEventListener("click", () => {
+        sentence = [];
+        render();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const k = e.key.toLowerCase();
+        if (k === "s") appendActive();
+        else if (k === "b" || e.key === "Backspace") {
+          sentence.pop();
+          render();
+        } else if (k === "c") {
+          sentence = [];
+          render();
+        }
+      });
+
+      render();
+    </script>
+  </body>
+</html>
