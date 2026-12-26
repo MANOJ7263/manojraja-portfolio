@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Erick Agent — Autonomous Voice &amp; Screen-Control AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"
+    />
+    <style>
+      :root {
+        --bg: #080d1a;
+        --panel: #10172b;
+        --card: #18223d;
+        --border: rgba(255, 255, 255, 0.1);
+        --cyan: #06b6d4;
+        --indigo: #6366f1;
+        --emerald: #10b981;
+        --amber: #f59e0b;
+        --danger: #ef4444;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .topbar {
+        background: var(--panel);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #6366f1, #06b6d4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .pill-switch {
+        display: flex;
+        gap: 6px;
+        background: var(--bg);
+        padding: 4px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+      }
+
+      .mode-btn {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        padding: 6px 13px;
+        border-radius: 7px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .mode-btn.active {
+        background: var(--cyan);
+        color: #080d1a;
+      }
+
+      .repo-btn {
+        background: var(--card);
+        color: var(--text);
+        text-decoration: none;
+        border: 1px solid var(--border);
+        padding: 7px 13px;
+        border-radius: 8px;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+
+      .grid-main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 16px;
+        padding: 16px 20px;
+        max-width: 1280px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      @media (max-width: 900px) {
+        .grid-main {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .sec-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--cyan);
+        font-weight: 700;
+      }
+
+      /* Device Screen Mockup */
+      .device-stage {
+        background: #050811;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 310px;
+        position: relative;
+      }
+
+      .phone-frame {
+        width: 240px;
+        border: 2px solid #334155;
+        border-radius: 24px;
+        background: #0f172a;
+        padding: 14px;
+        position: relative;
+      }
+
+      .desktop-frame {
+        width: 100%;
+        max-width: 460px;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        background: #0f172a;
+        overflow: hidden;
+      }
+
+      .win-bar {
+        background: #1e293b;
+        padding: 7px 12px;
+        font-size: 0.72rem;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .ui-node {
+        border: 1px dashed rgba(6, 182, 212, 0.35);
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 8px;
+        padding: 9px 11px;
+        margin-bottom: 8px;
+        font-size: 0.78rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.25s;
+      }
+
+      .ui-node.targeted {
+        border: 1.5px solid var(--emerald);
+        background: rgba(16, 185, 129, 0.16);
+        box-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
+      }
+
+      .overlay-bubble {
+        position: absolute;
+        bottom: 14px;
+        right: 14px;
+        background: linear-gradient(135deg, #6366f1, #06b6d4);
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 8px 20px rgba(6, 182, 212, 0.35);
+      }
+
+      /* Controls */
+      .cmd-bar {
+        display: flex;
+        gap: 8px;
+      }
+
+      .cmd-input {
+        flex: 1;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-size: 0.84rem;
+        outline: none;
+      }
+
+      .cmd-input:focus {
+        border-color: var(--cyan);
+      }
+
+      .btn-run {
+        background: linear-gradient(135deg, #6366f1, #06b6d4);
+        border: none;
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.82rem;
+        padding: 0 15px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .btn-kill {
+        background: rgba(239, 68, 68, 0.16);
+        border: 1px solid rgba(239, 68, 68, 0.45);
+        color: #fca5a5;
+        font-weight: 700;
+        font-size: 0.76rem;
+        padding: 6px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .preset-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .preset-btn {
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        cursor: pointer;
+      }
+
+      .preset-btn:hover {
+        border-color: var(--cyan);
+        color: var(--text);
+      }
+
+      .loop-steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+
+      .step-box {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px;
+        text-align: center;
+        font-size: 0.74rem;
+        color: var(--muted);
+      }
+
+      .step-box.active {
+        border-color: var(--cyan);
+        color: var(--text);
+        background: rgba(6, 182, 212, 0.12);
+      }
+
+      .terminal {
+        background: #04070f;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.74rem;
+        height: 220px;
+        overflow-y: auto;
+        line-height: 1.55;
+        color: #cbd5e1;
+      }
+
+      .log-ws {
+        color: #38bdf8;
+      }
+      .log-ok {
+        color: #34d399;
+      }
+      .log-warn {
+        color: #fbbf24;
+      }
+      .log-err {
+        color: #f87171;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon"><i class="fas fa-robot"></i></span>
+        <div>
+          <div style="font-weight: 700; font-size: 0.98rem">
+            Erick Agent — Sense-Plan-Act AI Controller
+          </div>
+          <div style="font-size: 0.72rem; color: var(--muted)">
+            Kotlin Android (AccessibilityService) &bull; Python AI Brain &bull;
+            Windows UIA &bull; WebSocket Protocol
+          </div>
+        </div>
+      </div>
+
+      <div class="pill-switch">
+        <button class="mode-btn active" data-platform="ANDROID">
+          <i class="fab fa-android me-1"></i> Android Client
+        </button>
+        <button class="mode-btn" data-platform="WINDOWS">
+          <i class="fab fa-windows me-1"></i> Windows Client
+        </button>
+      </div>
+
+      <a
+        href="https://github.com/MANOJ7263/Erick-.git"
+        target="_blank"
+        class="repo-btn"
+      >
+        <i class="fab fa-github"></i> GitHub Repo
+      </a>
+    </header>
+
+    <main class="grid-main">
+      <!-- Left: Visual Screen Capture & UI Element Overlay -->
+      <section class="panel">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <span class="sec-label" id="clientLabel">
+            Android Accessibility + MediaProjection Viewport
+          </span>
+          <button id="killSwitchBtn" class="btn-kill">
+            <i class="fas fa-power-off me-1"></i> Kill Switch
+          </button>
+        </div>
+
+        <div class="device-stage" id="deviceStage"></div>
+
+        <div>
+          <div class="sec-label" style="margin-bottom: 6px">
+            Voice / Text Command Input
+          </div>
+          <div class="cmd-bar">
+            <input
+              id="cmdInput"
+              class="cmd-input"
+              type="text"
+              value="Open Settings and toggle Wi-Fi"
+            />
+            <button id="runCmdBtn" class="btn-run">
+              <i class="fas fa-play me-1"></i> Run
+            </button>
+          </div>
+          <div class="preset-row" style="margin-top: 8px">
+            <button
+              class="preset-btn"
+              data-cmd="Open Settings and toggle Wi-Fi"
+            >
+              Toggle Wi-Fi
+            </button>
+            <button
+              class="preset-btn"
+              data-cmd="Launch Chrome and search Spring Boot"
+            >
+              Search Browser
+            </button>
+            <button class="preset-btn" data-cmd="Click Submit Order button">
+              Confirm Consent Action
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Brain Loop & WebSocket Protocol Inspector -->
+      <section class="panel">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <span class="sec-label">Python AI Brain &mdash; Agent Loop</span>
+          <span
+            style="font-size: 0.72rem; color: var(--muted)"
+            id="routerLabel"
+          >
+            Router: Gemini / Anthropic / Offline Parser
+          </span>
+        </div>
+
+        <div class="loop-steps">
+          <div class="step-box" id="stepSense">1. Sense</div>
+          <div class="step-box" id="stepPlan">2. Plan</div>
+          <div class="step-box" id="stepSafety">3. Safety</div>
+          <div class="step-box" id="stepAct">4. Act</div>
+        </div>
+
+        <div>
+          <div class="sec-label" style="margin-bottom: 6px">
+            WebSocket Protocol Stream (`protocol/schema.json`)
+          </div>
+          <div class="terminal" id="wsTerminal">
+            <div class="log-ws">
+              [ws://brain:8765] Connected client: Android-Kotlin
+              (AccessibilityService ready)
+            </div>
+            <div class="log-ok">
+              [safety] ConsentManager &amp; emergency kill switch armed.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      let platform = "ANDROID";
+      let killed = false;
+
+      const stage = document.getElementById("deviceStage");
+      const term = document.getElementById("wsTerminal");
+
+      function renderDevice(targetId) {
+        if (platform === "ANDROID") {
+          document.getElementById("clientLabel").textContent =
+            "Android Accessibility + MediaProjection Viewport";
+          stage.innerHTML = `
+            <div class="phone-frame">
+              <div style="font-size:0.7rem;color:#94a3b8;margin-bottom:10px;display:flex;justify-content:space-between;">
+                <span>Android 14</span><span>9:41</span>
+              </div>
+              <div class="ui-node ${targetId === "WIFI" ? "targeted" : ""}">
+                <span><i class="fas fa-wifi me-1"></i> Wi-Fi Settings</span>
+                <span style="font-family:monospace;font-size:0.68rem;">[540, 310]</span>
+              </div>
+              <div class="ui-node ${targetId === "BROWSER" ? "targeted" : ""}">
+                <span><i class="fab fa-chrome me-1"></i> Chrome Search Bar</span>
+                <span style="font-family:monospace;font-size:0.68rem;">[540, 620]</span>
+              </div>
+              <div class="ui-node ${targetId === "SUBMIT" ? "targeted" : ""}">
+                <span><i class="fas fa-shield-alt me-1"></i> Consent Gate Action</span>
+                <span style="font-family:monospace;font-size:0.68rem;">[540, 940]</span>
+              </div>
+            </div>
+            <div class="overlay-bubble"><i class="fas fa-microphone"></i> Erick Bubble</div>
+          `;
+        } else {
+          document.getElementById("clientLabel").textContent =
+            "Windows UI Automation (UIA) + Win32 Executor";
+          stage.innerHTML = `
+            <div class="desktop-frame">
+              <div class="win-bar">
+                <span>Windows Desktop (DPI-Aware Capture)</span>
+                <span>Win32 UIA</span>
+              </div>
+              <div style="padding:14px;">
+                <div class="ui-node ${targetId === "WIFI" ? "targeted" : ""}">
+                  <span>Windows Network &amp; Wi-Fi Panel</span>
+                  <span style="font-family:monospace;font-size:0.68rem;">UIA#104</span>
+                </div>
+                <div class="ui-node ${targetId === "BROWSER" ? "targeted" : ""}">
+                  <span>Browser Address Input</span>
+                  <span style="font-family:monospace;font-size:0.68rem;">UIA#212</span>
+                </div>
+                <div class="ui-node ${targetId === "SUBMIT" ? "targeted" : ""}">
+                  <span>Protected Confirm Button (Consent Gate)</span>
+                  <span style="font-family:monospace;font-size:0.68rem;">UIA#389</span>
+                </div>
+              </div>
+            </div>
+            <div class="overlay-bubble"><i class="fas fa-desktop"></i> Floating Pill</div>
+          `;
+        }
+      }
+
+      function appendLog(cls, text) {
+        const div = document.createElement("div");
+        div.className = cls;
+        div.textContent = text;
+        term.appendChild(div);
+        term.scrollTop = term.scrollHeight;
+      }
+
+      function highlightStep(stepId) {
+        ["stepSense", "stepPlan", "stepSafety", "stepAct"].forEach((id) => {
+          document.getElementById(id).classList.toggle("active", id === stepId);
+        });
+      }
+
+      function runCommand(cmd) {
+        if (killed) {
+          killed = false;
+          appendLog(
+            "log-warn",
+            "[system] Kill switch reset. Resuming agent loop.",
+          );
+        }
+
+        let target = "BROWSER";
+        let actionJson =
+          '{"type":"tap_and_type","target":"search_bar","text":"Spring Boot"}';
+        let needsConsent = false;
+
+        if (
+          cmd.toLowerCase().includes("wi-fi") ||
+          cmd.toLowerCase().includes("settings")
+        ) {
+          target = "WIFI";
+          actionJson =
+            '{"type":"offline_intent","app":"Settings","action":"toggle_wifi"}';
+        } else if (
+          cmd.toLowerCase().includes("submit") ||
+          cmd.toLowerCase().includes("consent")
+        ) {
+          target = "SUBMIT";
+          actionJson =
+            '{"type":"click","target":"confirm_btn","requires_consent":true}';
+          needsConsent = true;
+        }
+
+        highlightStep("stepSense");
+        appendLog(
+          "log-ws",
+          `[sense] Captured ${platform} frame + UI tree for: "${cmd}"`,
+        );
+
+        setTimeout(() => {
+          if (killed) return;
+          highlightStep("stepPlan");
+          appendLog("log-ws", `[plan] Brain routed -> ${actionJson}`);
+          renderDevice(target);
+        }, 350);
+
+        setTimeout(() => {
+          if (killed) return;
+          highlightStep("stepSafety");
+          appendLog(
+            needsConsent ? "log-warn" : "log-ok",
+            needsConsent
+              ? "[safety] ConsentManager prompted user confirmation -> Approved."
+              : "[safety] Policy check passed (within safe action bounds).",
+          );
+        }, 700);
+
+        setTimeout(() => {
+          if (killed) return;
+          highlightStep("stepAct");
+          appendLog(
+            "log-ok",
+            `[act] ${platform === "ANDROID" ? "AgentAccessibilityService" : "Win32 Executor"} executed action successfully.`,
+          );
+        }, 1050);
+      }
+
+      document.querySelectorAll(".mode-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document
+            .querySelectorAll(".mode-btn")
+            .forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          platform = b.dataset.platform;
+          renderDevice(null);
+          appendLog(
+            "log-ws",
+            `[client] Switched active viewport to ${platform}`,
+          );
+        });
+      });
+
+      document.getElementById("runCmdBtn").addEventListener("click", () => {
+        const val = document.getElementById("cmdInput").value.trim();
+        if (val) runCommand(val);
+      });
+
+      document.querySelectorAll(".preset-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.getElementById("cmdInput").value = b.dataset.cmd;
+          runCommand(b.dataset.cmd);
+        });
+      });
+
+      document.getElementById("killSwitchBtn").addEventListener("click", () => {
+        killed = true;
+        highlightStep("");
+        renderDevice(null);
+        appendLog(
+          "log-err",
+          "[KILL SWITCH] Agent execution halted immediately!",
+        );
+      });
+
+      renderDevice(null);
+    </script>
+  </body>
+</html>

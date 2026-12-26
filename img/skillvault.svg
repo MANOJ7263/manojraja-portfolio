@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090e1f"/>
+      <stop offset="100%" stop-color="#111a36"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bgGrad)"/>
+  <circle cx="180" cy="140" r="240" fill="#6366f1" opacity="0.14"/>
+  <circle cx="1020" cy="610" r="260" fill="#06b6d4" opacity="0.12"/>
+
+  <!-- Browser Window -->
+  <rect x="60" y="55" width="1080" height="640" rx="20" fill="#0f172a" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+  <rect x="60" y="55" width="1080" height="54" rx="20" fill="#172038"/>
+  <rect x="60" y="88" width="1080" height="21" fill="#172038"/>
+  <circle cx="96" cy="82" r="7" fill="#ff5f56"/>
+  <circle cx="120" cy="82" r="7" fill="#ffbd2e"/>
+  <circle cx="144" cy="82" r="7" fill="#27c93f"/>
+
+  <!-- App Brand in Topbar -->
+  <rect x="180" y="68" width="28" height="28" rx="7" fill="url(#accentGrad)"/>
+  <text x="194" y="87" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" text-anchor="middle">SV</text>
+  <text x="220" y="87" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">SkillVault — Resume Studio &amp; ATS Matcher</text>
+  <rect x="935" y="70" width="180" height="24" rx="12" fill="rgba(6,182,212,0.16)" stroke="#06b6d4" stroke-width="1"/>
+  <text x="1025" y="86" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">Spring Boot 3.5 • JWT</text>
+
+  <!-- Left Panel: Builder & ATS Score -->
+  <rect x="92" y="135" width="495" height="528" rx="14" fill="#151f3b" stroke="rgba(255,255,255,0.09)"/>
+  <text x="120" y="172" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="700">SMART ROLE AUTO-FILL</text>
+
+  <rect x="120" y="188" width="136" height="32" rx="16" fill="rgba(99,102,241,0.22)" stroke="#6366f1"/>
+  <text x="188" y="209" fill="#e0e7ff" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Java Developer</text>
+  <rect x="268" y="188" width="150" height="32" rx="16" fill="#1e294b" stroke="rgba(255,255,255,0.12)"/>
+  <text x="343" y="209" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Full Stack Eng.</text>
+
+  <!-- ATS Match Card -->
+  <rect x="120" y="242" width="438" height="218" rx="12" fill="#0b1124" stroke="rgba(16,185,129,0.35)"/>
+  <text x="142" y="274" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">ATS Job Description Match</text>
+  <text x="536" y="276" fill="#10b981" font-family="monospace" font-size="24" font-weight="800" text-anchor="end">88%</text>
+  <rect x="142" y="294" width="394" height="10" rx="5" fill="#1e293b"/>
+  <rect x="142" y="294" width="346" height="10" rx="5" fill="url(#barGrad)"/>
+
+  <text x="142" y="330" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="12">MATCHED SKILLS</text>
+  <rect x="142" y="344" width="76" height="28" rx="14" fill="rgba(16,185,129,0.16)" stroke="#10b981"/>
+  <text x="180" y="362" fill="#6ee7b7" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="middle">✓ Java 17</text>
+  <rect x="226" y="344" width="108" height="28" rx="14" fill="rgba(16,185,129,0.16)" stroke="#10b981"/>
+  <text x="280" y="362" fill="#6ee7b7" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="middle">✓ Spring Boot</text>
+  <rect x="342" y="344" width="84" height="28" rx="14" fill="rgba(16,185,129,0.16)" stroke="#10b981"/>
+  <text x="384" y="362" fill="#6ee7b7" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="middle">✓ MySQL</text>
+  <rect x="434" y="344" width="68" height="28" rx="14" fill="rgba(16,185,129,0.16)" stroke="#10b981"/>
+  <text x="468" y="362" fill="#6ee7b7" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="middle">✓ JWT</text>
+
+  <text x="142" y="400" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="12">MISSING KEYWORDS (1-CLICK ADD)</text>
+  <rect x="142" y="412" width="90" height="28" rx="14" fill="rgba(245,158,11,0.15)" stroke="#f59e0b"/>
+  <text x="187" y="430" fill="#fcd34d" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="middle">+ Docker</text>
+  <rect x="242" y="412" width="86" height="28" rx="14" fill="rgba(245,158,11,0.15)" stroke="#f59e0b"/>
+  <text x="285" y="430" fill="#fcd34d" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="middle">+ JUnit</text>
+
+  <!-- API Endpoint Pills -->
+  <rect x="120" y="482" width="438" height="154" rx="12" fill="#0b1124" stroke="rgba(255,255,255,0.08)"/>
+  <text x="142" y="512" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="700">BACKEND ARCHITECTURE</text>
+  <text x="142" y="542" fill="#cbd5e1" font-family="monospace" font-size="12">POST /api/auth/login       → Stateless JWT</text>
+  <text x="142" y="568" fill="#cbd5e1" font-family="monospace" font-size="12">POST /api/resumes/generate → Role Draft API</text>
+  <text x="142" y="594" fill="#cbd5e1" font-family="monospace" font-size="12">POST /api/resumes/match    → ATS Scoring</text>
+  <text x="142" y="620" fill="#6ee7b7" font-family="monospace" font-size="12">Flyway V1__init.sql        → MySQL Verified</text>
+
+  <!-- Right Panel: Live A4 Resume Preview -->
+  <rect x="615" y="135" width="493" height="528" rx="14" fill="#151f3b" stroke="rgba(255,255,255,0.09)"/>
+  <rect x="648" y="162" width="427" height="476" rx="8" fill="#ffffff"/>
+  <rect x="648" y="162" width="427" height="8" rx="4" fill="url(#accentGrad)"/>
+
+  <text x="676" y="205" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">MANOJ R</text>
+  <text x="676" y="228" fill="#4f46e5" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Java Full-Stack Developer</text>
+  <text x="676" y="248" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="11">manojraja7263@gmail.com • Coimbatore, India</text>
+  <line x1="676" y1="264" x2="1047" y2="264" stroke="#e2e8f0" stroke-width="2"/>
+
+  <text x="676" y="290" fill="#4f46e5" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800">SUMMARY</text>
+  <rect x="676" y="302" width="365" height="9" rx="4" fill="#cbd5e1"/>
+  <rect x="676" y="320" width="340" height="9" rx="4" fill="#e2e8f0"/>
+  <rect x="676" y="338" width="290" height="9" rx="4" fill="#e2e8f0"/>
+
+  <text x="676" y="378" fill="#4f46e5" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800">TECHNICAL SKILLS</text>
+  <rect x="676" y="392" width="66" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="709" y="407" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" text-anchor="middle">Core Java</text>
+  <rect x="750" y="392" width="82" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="791" y="407" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" text-anchor="middle">Spring Boot</text>
+  <rect x="840" y="392" width="58" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="869" y="407" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" text-anchor="middle">MySQL</text>
+  <rect x="906" y="392" width="62" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="937" y="407" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="10" text-anchor="middle">Flyway</text>
+
+  <text x="676" y="452" fill="#4f46e5" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800">PROJECTS &amp; EXPERIENCE</text>
+  <rect x="676" y="466" width="240" height="10" rx="4" fill="#334155"/>
+  <rect x="676" y="486" width="356" height="8" rx="4" fill="#cbd5e1"/>
+  <rect x="676" y="502" width="318" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="676" y="530" width="210" height="10" rx="4" fill="#334155"/>
+  <rect x="676" y="550" width="340" height="8" rx="4" fill="#cbd5e1"/>
+
+  <text x="676" y="592" fill="#4f46e5" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800">EDUCATION</text>
+  <text x="676" y="612" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">B.Tech AI &amp; Data Science (2022–2026) • CGPA 8.12</text>
+</svg>
