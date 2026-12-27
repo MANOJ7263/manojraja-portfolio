@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="aBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b18"/>
+      <stop offset="100%" stop-color="#111936"/>
+    </linearGradient>
+    <linearGradient id="aGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#aBg)"/>
+  <circle cx="200" cy="130" r="240" fill="#6366f1" opacity="0.14"/>
+  <circle cx="1010" cy="610" r="250" fill="#06b6d4" opacity="0.13"/>
+
+  <!-- Main Frame -->
+  <rect x="60" y="55" width="1080" height="640" rx="20" fill="#0c1326" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
+  <rect x="60" y="55" width="1080" height="54" rx="20" fill="#141e38"/>
+  <rect x="60" y="88" width="1080" height="21" fill="#141e38"/>
+  <circle cx="96" cy="82" r="7" fill="#ff5f56"/>
+  <circle cx="120" cy="82" r="7" fill="#ffbd2e"/>
+  <circle cx="144" cy="82" r="7" fill="#27c93f"/>
+  <text x="176" y="87" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">Analyst_MJ — AI-Powered Universal Data Analyst</text>
+  <rect x="905" y="70" width="210" height="24" rx="12" fill="rgba(6,182,212,0.16)" stroke="#06b6d4"/>
+  <text x="1010" y="86" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle">FastAPI • React 19 • ECharts</text>
+
+  <!-- Top KPI Strip -->
+  <rect x="92" y="132" width="240" height="88" rx="12" fill="#131c36" stroke="rgba(255,255,255,0.09)"/>
+  <text x="114" y="160" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="11">DOMAIN CLASSIFIED</text>
+  <text x="114" y="194" fill="#38bdf8" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">E-Commerce (96%)</text>
+
+  <rect x="352" y="132" width="240" height="88" rx="12" fill="#131c36" stroke="rgba(255,255,255,0.09)"/>
+  <text x="374" y="160" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="11">TOTAL REVENUE</text>
+  <text x="374" y="194" fill="#10b981" font-family="monospace" font-size="22" font-weight="800">$482,910</text>
+
+  <rect x="612" y="132" width="240" height="88" rx="12" fill="#131c36" stroke="rgba(255,255,255,0.09)"/>
+  <text x="634" y="160" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="11">IQR OUTLIERS FLAGGED</text>
+  <text x="634" y="194" fill="#fbbf24" font-family="monospace" font-size="22" font-weight="800">14 Records</text>
+
+  <rect x="872" y="132" width="236" height="88" rx="12" fill="#131c36" stroke="rgba(255,255,255,0.09)"/>
+  <text x="894" y="160" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="11">EXPORT FORMATS</text>
+  <text x="894" y="194" fill="#c7d2fe" font-family="monospace" font-size="18" font-weight="700">PDF • XLSX • CSV</text>
+
+  <!-- Left Chart Card -->
+  <rect x="92" y="242" width="580" height="420" rx="14" fill="#080d1a" stroke="rgba(255,255,255,0.09)"/>
+  <text x="118" y="276" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="700">AUTO-GENERATED ECHARTS &amp; PROFILING</text>
+  <!-- Bar Chart -->
+  <rect x="132" y="450" width="52" height="145" rx="6" fill="#6366f1"/>
+  <rect x="204" y="390" width="52" height="205" rx="6" fill="#38bdf8"/>
+  <rect x="276" y="340" width="52" height="255" rx="6" fill="url(#aGrad)"/>
+  <rect x="348" y="410" width="52" height="185" rx="6" fill="#6366f1"/>
+  <rect x="420" y="320" width="52" height="275" rx="6" fill="#10b981"/>
+  <rect x="492" y="365" width="52" height="230" rx="6" fill="#38bdf8"/>
+  <rect x="564" y="430" width="52" height="165" rx="6" fill="#6366f1"/>
+  <line x1="118" y1="595" x2="642" y2="595" stroke="#334155" stroke-width="2"/>
+  <text x="118" y="630" fill="#94a3b8" font-family="monospace" font-size="11">Detected: 6 Numeric • 2 Date • 1 Geo • 0 Missing</text>
+
+  <!-- Right: AI Data Analyst Chat -->
+  <rect x="692" y="242" width="416" height="420" rx="14" fill="#121a33" stroke="rgba(255,255,255,0.09)"/>
+  <text x="718" y="276" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="700">AI DATA ANALYST CHAT</text>
+
+  <rect x="758" y="302" width="324" height="58" rx="12" fill="rgba(99,102,241,0.22)" stroke="#6366f1"/>
+  <text x="776" y="328" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="12">Which category had highest Q4 margin?</text>
+  <text x="776" y="346" fill="#a5b4fc" font-family="monospace" font-size="10">Grounded in Sales_2026.xlsx</text>
+
+  <rect x="718" y="378" width="346" height="134" rx="12" fill="#080d1a" stroke="rgba(6,182,212,0.35)"/>
+  <text x="738" y="406" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="700">ANALYST_MJ ENGINE</text>
+  <text x="738" y="432" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="12">Electronics led Q4 with $194,200</text>
+  <text x="738" y="452" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="12">(40.2% share, 24.8% profit margin).</text>
+  <text x="738" y="478" fill="#6ee7b7" font-family="Inter, Arial, sans-serif" font-size="11">• Correlation(Price, Margin): r = 0.78</text>
+  <text x="738" y="496" fill="#fbbf24" font-family="Inter, Arial, sans-serif" font-size="11">• 3 high-value IQR outliers detected</text>
+
+  <rect x="718" y="592" width="364" height="44" rx="10" fill="#070b18" stroke="rgba(255,255,255,0.12)"/>
+  <text x="736" y="619" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="12">Ask a question about your dataset...</text>
+</svg>
